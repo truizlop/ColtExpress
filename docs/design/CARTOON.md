@@ -6,18 +6,25 @@ The user requested a more cartoonish look and clearly identifiable card backgrou
 
 `cartoon-concept.png` is the Image Gen concept used for this pass. The visual language is a comic western: bold cocoa ink, expressive illustrated characters, a wooden gold title, clear cream panels and sunny turquoise/terracotta scenery. Existing Alfa Slab One headings and Roboto Slab interface text retain the board-game character.
 
-| Action | Full-face background |
+| Bandit | Full-face background |
 | --- | --- |
-| Move | Sky blue `#77c9e8` |
-| Climb | Lavender `#c3a2e5` |
-| Shoot | Coral `#ef8873` |
-| Punch | Orange `#f4b064` |
-| Loot | Mint `#87c9a1` |
-| Marshal | Gold `#f4d26e` |
-| Bullet | Gray `#bbc2ce` |
-| Hidden | Shared navy star back `#36485b` |
+| Cheyenne | Green `#74b682` |
+| Django | Orange `#eea451` |
+| Belle | Purple `#b58ad4` |
+| Tuco | Red `#bf493f` (cream title text) |
+| Doc | Blue `#77b7df` |
+| Ghost | Light gray `#d3d3cc` |
+| Neutral bullet | Gray `#bbc2ce`; received player bullets retain the shooter’s bandit color |
 
-Text is cocoa `#302c28`; paper is `#fff1d5`, surfaces `#fff8e8`. Cards use 2px ink borders, small rounded corners, a light inset and hard offset shadows. Their backgrounds stay fully opaque on hover, selection and while disabled. Card titles and distinct illustrations supplement color. Queue cards use the same palette via the observed action only; concealed cards expose no action attribute or color. Character colors identify ownership separately.
+The initial action-color interpretation was corrected at the user's request: every action belonging to a bandit now has that bandit's background. Titles and illustrations identify the action. This applies to ordinary hands, duel hands, retained cards, compact hands, visible queue cards and known-owner hidden cards. A duel opponent's concealed partner identity stays unknown in the observation, so those backs remain neutral; the game engine's information contract is unchanged.
+
+Text is cocoa `#302c28`; paper is `#fff1d5`, surfaces `#fff8e8`. Cards use 2px ink borders, small rounded corners, a light inset and hard offset shadows. Backgrounds stay opaque on hover, selection and while disabled. The original concept and saved cartoon screenshots below document the earlier action-color pass and are retained as design history.
+
+## Round briefing
+
+Before each new round, a skippable animated briefing walks through the current public schedule and its end event. It shows the first player, turn opportunities per player, face-up/tunnel/double/reverse instructions, ordered bandit cards and a small animated event illustration. Counts are maximum scheduled cards, since drawing replaces a card play; team cover cards can add more. Players can pause, select a step, replay, or start immediately. Reduced-motion preferences stop automatic playback and leave every step selectable.
+
+AI and forced game transitions pause while the briefing is open. A saved `reviewedRound` UI marker prevents repeating an acknowledged introduction after reload; an unfinished introduction resumes. Older saves already in progress continue without interruption. The round-details button reopens the briefing and pauses play until dismissed. The marker never enters game rules, observations, match traces or model inputs.
 
 ## Asset inventory and generation briefs
 
@@ -34,7 +41,7 @@ All raster art was generated with the native Image Gen tool. PNG masters are in 
 
 The train remains interactive Three.js geometry with wood and metal materials, shadows and live character positions. It is not a baked concept image. The new scene and clean UI surround it without adding expensive outline rendering. Production portraits and action illustrations are separate transparent assets rather than crops of the concept. Cream UI panels use flat fills for legibility. Runtime cards, events, car configurations and opponent choices vary with game state. Mobile keeps the existing horizontal plan, scrollable hand and 44px controls.
 
-## Verification
+## Initial cartoon-pass verification (historical)
 
 Compared the concept and saved renders with image inspection at 1536×1024 desktop and 390×844 mobile. Also checked 320×740 in the browser. Captures show the duel opening choices so all six action types can be inspected in the scrollable hand.
 

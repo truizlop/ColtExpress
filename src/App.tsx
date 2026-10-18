@@ -5,6 +5,7 @@ import { CHARACTER_INFO, EVENT_INFO } from './game/data';
 import { Modal } from './components/Modal';
 import { Setup, DIFFICULTIES } from './components/Setup';
 import { PlayerRail } from './components/PlayerRail';
+import { RoundPreview } from './components/RoundPreview';
 import { ProgramQueue } from './components/ProgramQueue';
 import { TurnControls } from './components/TurnControls';
 import { Portrait } from './components/Portrait';
@@ -52,7 +53,6 @@ export default function App() {
     [showSetup, setShowSetup] = useState(false),
     [menu, setMenu] = useState(false),
     [history, setHistory] = useState(false),
-    [roundInfo, setRoundInfo] = useState(false),
     [manifest, setManifest] = useState(false),
     [focus, setFocus] = useState(() =>
       window.innerWidth < 700 ? o.bandits.find((b) => b.controller === 0)!.car : -1,
@@ -126,11 +126,7 @@ export default function App() {
       <div className="tabletop-header">
         <PlayerRail o={o} />
         <div className="round-strip">
-          <button
-            className="round-title"
-            aria-label="Round details"
-            onClick={() => setRoundInfo(true)}
-          >
+          <button className="round-title" aria-label="Round details" onClick={g.showRoundPreview}>
             <span>
               Round <b>{o.round + 1}</b> / 5
             </span>
@@ -284,31 +280,13 @@ export default function App() {
           <TrainManifest o={o} />
         </Modal>
       ) : null}
-      {roundInfo ? (
-        <Modal
-          title={`Round ${o.round + 1} · ${o.roundCard.name}`}
-          onClose={() => setRoundInfo(false)}
-        >
-          <div className="rules-content">
-            <p>
-              {o.roundCard.turns
-                .map((t) =>
-                  t === 'normal'
-                    ? 'Face up'
-                    : t === 'tunnel'
-                      ? 'Face down'
-                      : t === 'double'
-                        ? 'Two turns each'
-                        : 'Reverse order',
-                )
-                .join(' → ')}
-            </p>
-            <h3>At the end of this round</h3>
-            <p>
-              <strong>{event.name}.</strong> {event.description}
-            </p>
-          </div>
-        </Modal>
+      {g.roundPreviewOpen && !setup ? (
+        <RoundPreview
+          key={`${g.game?.seed}-${o.round}`}
+          o={o}
+          introduction={g.roundPreviewPending}
+          onClose={g.finishRoundPreview}
+        />
       ) : null}
       {help ? (
         <Modal title="How to play" onClose={() => setHelp(false)}>

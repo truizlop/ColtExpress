@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { assertInvariants, createGame, legalActions, observe, step } from '../game/engine';
 import type { Action, GameConfig, GameState } from '../game/types';
+import { restoredReviewedRound } from '../roundPreview';
 import type { Difficulty } from '../ai/difficulty';
 import { completedMatch, newMatchTrace, type MatchTrace } from '../matchRecord';
 export type { Difficulty } from '../ai/difficulty';
@@ -31,7 +32,13 @@ function load() {
       saved.trace.initial?.version !== 1
     )
       saved.trace = newMatchTrace(saved.game, false);
-    return saved as { version: 1; game: GameState; settings: Settings; trace: MatchTrace };
+    return saved as {
+      version: 1;
+      game: GameState;
+      settings: Settings;
+      trace: MatchTrace;
+      reviewedRound?: number;
+    };
   } catch {
     return null;
   }
@@ -42,6 +49,14 @@ export function useGame() {
     [settings, setSettings] = useState<Settings>(
       initial?.settings ?? { difficulty: 'bandit', speed: 'normal', sound: false },
     );
+  const [reviewedRound, setReviewedRound] = useState(() =>
+      restoredReviewedRound(initial?.game ?? null, initial?.reviewedRound),
+    ),
+    [replayPreview, setReplayPreview] = useState(false);
+  const roundPreviewPending = !!game && reviewedRound < game.round;
+  const roundPreviewOpen = !!game && (roundPreviewPending || replayPreview);
+  const previewPaused = useRef(roundPreviewOpen);
+  previewPaused.current = roundPreviewOpen;
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading'),
     [error, setError] = useState(''),
     [saveError, setSaveError] = useState(''),
@@ -74,7 +89,7 @@ export function useGame() {
   const act = useCallback(
     (action: Action) => {
       const current = latest.current;
-      if (!current) return;
+      if (!current || previewPaused.current) return;
       try {
         const next = step(current, action);
         trace.current ??= newMatchTrace(current, false);
@@ -140,15 +155,15 @@ export function useGame() {
     try {
       localStorage.setItem(
         SAVE_KEY,
-        JSON.stringify({ version: 1, game, settings, trace: trace.current }),
+        JSON.stringify({ version: 1, game, settings, trace: trace.current, reviewedRound }),
       );
       setSaveError('');
     } catch {
       setSaveError('Your browser could not save this game. Keep this tab open to continue.');
     }
-  }, [game, settings]);
+  }, [game, settings, reviewedRound]);
   useEffect(() => {
-    if (!game || game.phase === 'finished' || game.phase === 'roundEnd') return;
+    if (roundPreviewOpen || !game || game.phase === 'finished' || game.phase === 'roundEnd') return;
     const legal = legalActions(game),
       forced = legal.length === 1 && game.phase !== 'retain';
     if (!forced && game.actor === 0) return;
@@ -171,9 +186,12 @@ export function useGame() {
       clearTimeout(timer);
       if (request.current === id) request.current++;
     };
-  }, [game, status, settings.difficulty, settings.speed]);
+  }, [game, status, settings.difficulty, settings.speed, roundPreviewOpen]);
   const start = useCallback((config: GameConfig, difficulty: Difficulty) => {
     request.current++;
+    previewPaused.current = true;
+    setReviewedRound(-1);
+    setReplayPreview(false);
     const next = createGame(config);
     trace.current = newMatchTrace(next, true);
     latest.current = next;
@@ -182,6 +200,17 @@ export function useGame() {
     setSettings((s) => ({ ...s, difficulty }));
     setError('');
   }, []);
+  const showRoundPreview = () => {
+    request.current++;
+    previewPaused.current = true;
+    setThinking(false);
+    setReplayPreview(true);
+  };
+  const finishRoundPreview = () => {
+    if (latest.current) setReviewedRound(latest.current.round);
+    previewPaused.current = false;
+    setReplayPreview(false);
+  };
   const saveMatch = () => {
     const current = latest.current;
     if (!current || !trace.current) return;
@@ -212,6 +241,10 @@ export function useGame() {
     act,
     start,
     saveMatch,
+    roundPreviewOpen,
+    roundPreviewPending,
+    showRoundPreview,
+    finishRoundPreview,
     retry: initWorker,
   };
 }

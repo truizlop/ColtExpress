@@ -16,7 +16,7 @@ Earlier portraits and action masters remain as the design history. Live UI copy,
 
 ## Cartoon production set (October 2026)
 
-The current UI uses the following original Image Gen artwork. Earlier masters and encodings above are retained as design history. Current action illustrations use normal alpha compositing over solid action-specific colors, with no paper overlay or multiply blend. See [CARTOON.md](CARTOON.md) for the palette, generation briefs and visual verification.
+The current UI uses the following original Image Gen artwork. Earlier masters and encodings above are retained as design history. Current action illustrations use normal alpha compositing over solid bandit-specific colors, with no paper overlay or multiply blend. See [CARTOON.md](CARTOON.md) for the palette, generation briefs and visual verification.
 
 | Asset in public/art | Role | Source |
 | --- | --- | --- |
@@ -24,4 +24,5 @@ The current UI uses the following original Image Gen artwork. Earlier masters an
 | portraits-cartoon.webp | Six expressive cartoon character portraits | docs/artwork/portraits-cartoon.png |
 | actions-cartoon.webp | Six transparent comic action illustrations | docs/artwork/actions-cartoon.png |
 | desert-cartoon.webp | Bright cartoon desert panorama | docs/artwork/desert-cartoon.png |
-| card-back-cartoon.svg | Neutral navy and gold hidden-card back | Native vector source |
+| card-back-cartoon.svg | Original neutral navy and gold hidden-card back | Native vector source |
+| card-back-owner.svg | Transparent pattern over the owning bandit’s color | Native vector source |
