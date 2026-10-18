@@ -4,6 +4,7 @@ import { ACTION_INFO, CHARACTER_INFO } from '../game/data';
 export function ActionCard({
   card,
   character,
+  showCharacter = false,
   count = 1,
   onClick,
   disabled = false,
@@ -11,7 +12,8 @@ export function ActionCard({
   compact = false,
 }: {
   card: Card;
-  character?: keyof typeof CHARACTER_INFO;
+  character: keyof typeof CHARACTER_INFO;
+  showCharacter?: boolean;
   count?: number;
   onClick?: () => void;
   disabled?: boolean;
@@ -29,6 +31,7 @@ export function ActionCard({
         (selected ? 'selected' : '')
       }
       data-action={card.kind}
+      data-character={card.kind === 'bullet' ? undefined : character}
       disabled={disabled || card.kind === 'bullet'}
       onClick={onClick}
       title={info.description}
@@ -48,7 +51,7 @@ export function ActionCard({
         />
       )}
       <span className="action-card-foot">
-        {character ? (
+        {showCharacter && card.kind !== 'bullet' ? (
           <span style={{ color: CHARACTER_INFO[character].color }}>
             {CHARACTER_INFO[character].name}
           </span>

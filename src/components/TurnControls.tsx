@@ -147,7 +147,8 @@ export function TurnControls({
                     key={card.id}
                     card={card}
                     count={count}
-                    character={o.team ? o.bandits[card.bandit].character : undefined}
+                    character={o.bandits[card.bandit].character}
+                    showCharacter={o.team}
                     disabled={
                       !mine || !legal.some((a) => 'card' in a && a.card === equivalent(card).id)
                     }
@@ -179,7 +180,14 @@ export function TurnControls({
             </>
           ) : o.phase === 'retain' && mine ? (
             <div className="retain-choice">
-              {hand[0] ? <ActionCard card={hand[0]} compact disabled /> : null}
+              {hand[0] ? (
+                <ActionCard
+                  card={hand[0]}
+                  character={o.bandits[hand[0].bandit].character}
+                  compact
+                  disabled
+                />
+              ) : null}
               <div>
                 <button
                   className="primary"
@@ -206,7 +214,8 @@ export function TurnControls({
                     key={card.id}
                     card={card}
                     count={count}
-                    character={o.team ? o.bandits[card.bandit].character : undefined}
+                    character={o.bandits[card.bandit].character}
+                    showCharacter={o.team}
                     disabled
                     compact
                   />
@@ -225,7 +234,11 @@ export function TurnControls({
           {mine && o.phase === 'cover' ? (
             <button onClick={() => onAction({ kind: 'pass' })}>Skip cover</button>
           ) : null}
-          <div className="deck-stack" aria-hidden="true">
+          <div
+            className="deck-stack"
+            data-character={o.team ? undefined : own[0].character}
+            aria-hidden="true"
+          >
             <i />
             <i />
             <i />

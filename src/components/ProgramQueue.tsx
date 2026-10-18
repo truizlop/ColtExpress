@@ -52,7 +52,14 @@ export function ProgramQueue({ o }: { o: Observation }) {
       <ol ref={ref} className="program-list">
         {o.queue.length ? (
           o.queue.map((q, i) => {
-            const b = q.bandit === null ? null : o.bandits[q.bandit],
+            // In solo play the controller identifies the bandit even under a tunnel card.
+            // In a duel, preserve the observation's concealed partner identity.
+            const b =
+                q.bandit === null
+                  ? o.team
+                    ? null
+                    : o.bandits.find((b) => b.controller === q.controller)
+                  : o.bandits[q.bandit],
               resolved = i < o.executionIndex && o.phase !== 'scheme' && o.phase !== 'cover',
               active = o.phase === 'execute' && i === o.executionIndex;
             return (
@@ -77,6 +84,7 @@ export function ProgramQueue({ o }: { o: Observation }) {
                 <span
                   className={'queue-action ' + (q.kind === null ? 'concealed' : '')}
                   data-action={q.kind ?? undefined}
+                  data-character={b?.character}
                   aria-label={q.kind ? ACTION_INFO[q.kind].name : 'Face-down card'}
                 >
                   {q.kind ? (

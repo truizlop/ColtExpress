@@ -1,4 +1,4 @@
-/* Comic-western skin. Action colors are shared by hand and visible queue cards. */
+/* Comic-western skin. A card’s background identifies its bandit, never its action. */
 @layer cartoon {
   :root {
     --ink: #302c28;
@@ -10,13 +10,12 @@
     --selection-background: #f4d26e;
     --selection-border: #302c28;
     --selection-color: #302c28;
-    --action-move: #77c9e8;
-    --action-climb: #c3a2e5;
-    --action-shoot: #ef8873;
-    --action-punch: #f4b064;
-    --action-loot: #87c9a1;
-    --action-marshal: #f4d26e;
-    --action-bullet: #bbc2ce;
+    --card-cheyenne: #74b682;
+    --card-django: #eea451;
+    --card-belle: #b58ad4;
+    --card-tuco: #bf493f;
+    --card-doc: #77b7df;
+    --card-ghost: #d3d3cc;
   }
   body {
     color: var(--ink);
@@ -124,38 +123,33 @@
     background: var(--ink);
     height: 2px;
   }
-  .action-card[data-action='move'],
-  .queue-action[data-action='move'] {
-    --card-color: var(--action-move);
+  [data-character='cheyenne'] {
+    --card-color: var(--card-cheyenne);
   }
-  .action-card[data-action='climb'],
-  .queue-action[data-action='climb'] {
-    --card-color: var(--action-climb);
+  [data-character='django'] {
+    --card-color: var(--card-django);
   }
-  .action-card[data-action='shoot'],
-  .queue-action[data-action='shoot'] {
-    --card-color: var(--action-shoot);
+  [data-character='belle'] {
+    --card-color: var(--card-belle);
   }
-  .action-card[data-action='punch'],
-  .queue-action[data-action='punch'] {
-    --card-color: var(--action-punch);
+  [data-character='tuco'] {
+    --card-color: var(--card-tuco);
+    --card-ink: #fff8e8;
   }
-  .action-card[data-action='loot'],
-  .queue-action[data-action='loot'] {
-    --card-color: var(--action-loot);
+  [data-character='doc'] {
+    --card-color: var(--card-doc);
   }
-  .action-card[data-action='marshal'],
-  .queue-action[data-action='marshal'] {
-    --card-color: var(--action-marshal);
+  [data-character='ghost'] {
+    --card-color: var(--card-ghost);
   }
   .action-card[data-action='bullet'] {
-    --card-color: var(--action-bullet);
+    --card-color: #bbc2ce;
   }
   .action-card,
   .action-card.wound,
   .action-card:hover:not(:disabled) {
     background: var(--card-color, var(--surface));
-    color: var(--ink);
+    color: var(--card-ink, var(--ink));
     border: 2px solid var(--ink);
     border-radius: 7px;
     box-shadow:
@@ -184,7 +178,7 @@
     transform: translateY(-3px);
   }
   .action-card-title {
-    color: var(--ink);
+    color: var(--card-ink, var(--ink));
     text-shadow: 0 1px #ffffff60;
   }
   .action-art {
@@ -207,7 +201,7 @@
     padding: 0;
   }
   .queue-action {
-    color: var(--ink);
+    color: var(--card-ink, var(--ink));
     background: var(--card-color, var(--surface));
     border: 1.5px solid var(--ink);
     border-radius: 4px;
@@ -227,7 +221,7 @@
   }
   .queue-action.concealed,
   .deck-stack i {
-    background: #36485b url('/art/card-back-cartoon.svg') center/100% 100%;
+    background: var(--card-color, #36485b) url('/art/card-back-owner.svg') center/100% 100%;
     border: 1.5px solid var(--ink);
     box-shadow: 1px 2px 0 var(--ink);
   }
