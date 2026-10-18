@@ -142,7 +142,7 @@
   [data-character='ghost'] {
     --card-color: var(--card-ghost);
   }
-  .action-card[data-action='bullet'] {
+  .action-card[data-action='bullet']:not([data-character]) {
     --card-color: #bbc2ce;
   }
   .action-card,

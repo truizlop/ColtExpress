@@ -12,7 +12,7 @@ export function ActionCard({
   compact = false,
 }: {
   card: Card;
-  character: keyof typeof CHARACTER_INFO;
+  character?: keyof typeof CHARACTER_INFO;
   showCharacter?: boolean;
   count?: number;
   onClick?: () => void;
@@ -31,7 +31,7 @@ export function ActionCard({
         (selected ? 'selected' : '')
       }
       data-action={card.kind}
-      data-character={card.kind === 'bullet' ? undefined : character}
+      data-character={character}
       disabled={disabled || card.kind === 'bullet'}
       onClick={onClick}
       title={info.description}
@@ -51,7 +51,7 @@ export function ActionCard({
         />
       )}
       <span className="action-card-foot">
-        {showCharacter && card.kind !== 'bullet' ? (
+        {showCharacter && character && card.kind !== 'bullet' ? (
           <span style={{ color: CHARACTER_INFO[character].color }}>
             {CHARACTER_INFO[character].name}
           </span>

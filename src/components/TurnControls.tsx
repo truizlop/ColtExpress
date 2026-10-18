@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Action, Card, Observation } from '../game/types';
 import { ACTION_INFO, CHARACTER_INFO, CAR_PROFILES } from '../game/data';
+import { cardCharacter } from '../cardColors';
 import { ActionCard } from './ActionCard';
 import { Portrait } from './Portrait';
 export const carName = (o: Observation, n: number) =>
@@ -147,7 +148,7 @@ export function TurnControls({
                     key={card.id}
                     card={card}
                     count={count}
-                    character={o.bandits[card.bandit].character}
+                    character={cardCharacter(card, o.bandits)}
                     showCharacter={o.team}
                     disabled={
                       !mine || !legal.some((a) => 'card' in a && a.card === equivalent(card).id)
@@ -183,7 +184,7 @@ export function TurnControls({
               {hand[0] ? (
                 <ActionCard
                   card={hand[0]}
-                  character={o.bandits[hand[0].bandit].character}
+                  character={cardCharacter(hand[0], o.bandits)}
                   compact
                   disabled
                 />
@@ -214,7 +215,7 @@ export function TurnControls({
                     key={card.id}
                     card={card}
                     count={count}
-                    character={o.bandits[card.bandit].character}
+                    character={cardCharacter(card, o.bandits)}
                     showCharacter={o.team}
                     disabled
                     compact
