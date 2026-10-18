@@ -96,10 +96,7 @@ export default function App() {
     <main className="game-shell">
       <header className="topbar">
         <div className="wordmark">
-          <img
-            src={import.meta.env.BASE_URL + 'art/wordmark.webp'}
-            alt="Colt Express — All aboard for trouble"
-          />
+          <img src={import.meta.env.BASE_URL + 'art/wordmark-cartoon.webp'} alt="Colt Express" />
         </div>
         <nav aria-label="Game menu">
           <button onClick={() => setNewGame(true)}>New game</button>

@@ -933,9 +933,9 @@
     margin: 8px 0 5px;
   }
   .chosen {
-    background: #dcc399 !important;
-    border-color: #775b36 !important;
-    color: #382b1b !important;
+    background: var(--selection-background, #dcc399) !important;
+    border-color: var(--selection-border, #775b36) !important;
+    color: var(--selection-color, #382b1b) !important;
     box-shadow: inset 0 0 0 1px #775b36;
   }
   .retain-choice {

@@ -12,4 +12,16 @@ All illustrations are original assets generated with Imagegen, not publisher sca
 | desert.webp              | Painted Arizona panorama                                                     | docs/artwork/desert.png              |
 | card-frame.svg           | Native vector double-line ticket border                                      | source asset                         |
 
-Earlier portraits and action masters remain as the design history. Live UI copy, card titles, counts and actions are HTML. A subtle cream wash reduces paper contrast; action illustrations use transparency and multiply blending. The desert sits behind a transparent WebGL canvas. Atlas textures supply wood/metal grain and bump detail to real geometry. Train, track, meeples, loot and scenery are procedural Three.js models, an intentional and required departure from the concept's static illustrated train. Tiny prop lettering uses a runtime texture; no official artwork is included.
+Earlier portraits and action masters remain as the design history. Live UI copy, card titles, counts and actions are HTML. The original visual pass used a subtle cream wash and multiply-blended illustrations; the current cartoon pass below replaces those treatments. The desert sits behind a transparent WebGL canvas. Atlas textures supply wood/metal grain and bump detail to real geometry. Train, track, meeples, loot and scenery are procedural Three.js models, an intentional and required departure from the concept's static illustrated train. Tiny prop lettering uses a runtime texture; no official artwork is included.
+
+## Cartoon production set (October 2026)
+
+The current UI uses the following original Image Gen artwork. Earlier masters and encodings above are retained as design history. Current action illustrations use normal alpha compositing over solid action-specific colors, with no paper overlay or multiply blend. See [CARTOON.md](CARTOON.md) for the palette, generation briefs and visual verification.
+
+| Asset in public/art | Role | Source |
+| --- | --- | --- |
+| wordmark-cartoon.webp | Gold comic-western plank title | docs/artwork/wordmark-cartoon.png |
+| portraits-cartoon.webp | Six expressive cartoon character portraits | docs/artwork/portraits-cartoon.png |
+| actions-cartoon.webp | Six transparent comic action illustrations | docs/artwork/actions-cartoon.png |
+| desert-cartoon.webp | Bright cartoon desert panorama | docs/artwork/desert-cartoon.png |
+| card-back-cartoon.svg | Neutral navy and gold hidden-card back | Native vector source |

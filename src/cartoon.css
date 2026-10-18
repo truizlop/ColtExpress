@@ -1,0 +1,319 @@
+/* Comic-western skin. Action colors are shared by hand and visible queue cards. */
+@layer cartoon {
+  :root {
+    --ink: #302c28;
+    --paper: #fff1d5;
+    --surface: #fff8e8;
+    --muted: #6d5942;
+    --rule: #b9a080;
+    --red: #a13d2c;
+    --selection-background: #f4d26e;
+    --selection-border: #302c28;
+    --selection-color: #302c28;
+    --action-move: #77c9e8;
+    --action-climb: #c3a2e5;
+    --action-shoot: #ef8873;
+    --action-punch: #f4b064;
+    --action-loot: #87c9a1;
+    --action-marshal: #f4d26e;
+    --action-bullet: #bbc2ce;
+  }
+  body {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .topbar {
+    margin: 0;
+    padding: 0 28px;
+    background: #77c9e8 url('/art/desert-cartoon.webp') center 37% / cover;
+    border-bottom: 3px solid var(--ink);
+  }
+  @media (min-width: 1201px) {
+    .wordmark {
+      width: 510px;
+    }
+  }
+  .topbar nav {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 2px 3px 0 var(--ink);
+  }
+  .topbar nav button {
+    color: var(--ink);
+  }
+  .topbar nav button:hover {
+    background: #f4d26e;
+  }
+  .tabletop-header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--ink);
+  }
+  .portrait {
+    background-image: url('/art/portraits-cartoon.webp');
+    filter: none;
+  }
+  .opponent h2,
+  .your-bandit h2 {
+    color: var(--ink);
+  }
+  .ammunition i {
+    border: 1px solid #5f452a;
+    background: #f4c34f;
+    box-shadow: inset 2px 0 #fff0aa;
+  }
+  .round-title > strong {
+    color: #a13d2c;
+  }
+  .turn-symbol.active {
+    background: #f4d26e;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .play-surface {
+    background: #edc384;
+  }
+  .desert-backdrop {
+    background-image: url('/art/desert-cartoon.webp');
+  }
+  .train-stage:after {
+    box-shadow: none;
+  }
+  .train-controls button {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 3px 0 var(--ink);
+  }
+  .car-label,
+  .pawn-label {
+    background: #fff8e8e8;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+  }
+  .program-panel {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    box-shadow: 4px 5px 0 #302c2866;
+  }
+  .program-list li.resolving {
+    background: #f4d26e66;
+    outline-color: var(--ink);
+  }
+  .program-list li.resolved {
+    opacity: 0.68;
+  }
+  .queue-number,
+  .queue-note {
+    color: var(--muted);
+  }
+  .turn-area {
+    background: var(--paper);
+    border-top: 3px solid var(--ink);
+    box-shadow: none;
+  }
+  .turn-prompt h2 {
+    font-family: 'Alfa Slab One', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 23px;
+  }
+  .turn-prompt h2:before,
+  .turn-prompt h2:after {
+    background: var(--ink);
+    height: 2px;
+  }
+  .action-card[data-action='move'],
+  .queue-action[data-action='move'] {
+    --card-color: var(--action-move);
+  }
+  .action-card[data-action='climb'],
+  .queue-action[data-action='climb'] {
+    --card-color: var(--action-climb);
+  }
+  .action-card[data-action='shoot'],
+  .queue-action[data-action='shoot'] {
+    --card-color: var(--action-shoot);
+  }
+  .action-card[data-action='punch'],
+  .queue-action[data-action='punch'] {
+    --card-color: var(--action-punch);
+  }
+  .action-card[data-action='loot'],
+  .queue-action[data-action='loot'] {
+    --card-color: var(--action-loot);
+  }
+  .action-card[data-action='marshal'],
+  .queue-action[data-action='marshal'] {
+    --card-color: var(--action-marshal);
+  }
+  .action-card[data-action='bullet'] {
+    --card-color: var(--action-bullet);
+  }
+  .action-card,
+  .action-card.wound,
+  .action-card:hover:not(:disabled) {
+    background: var(--card-color, var(--surface));
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    box-shadow:
+      inset 0 0 0 3px #ffffff80,
+      3px 4px 0 var(--ink);
+  }
+  .action-card:hover:not(:disabled) {
+    box-shadow:
+      inset 0 0 0 3px #fff8e8,
+      3px 6px 0 var(--ink);
+  }
+  .action-card:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 0 0 3px #ffffff80,
+      1px 2px 0 var(--ink);
+  }
+  .action-card:disabled,
+  .action-card.wound {
+    opacity: 1;
+    cursor: default;
+  }
+  .action-card.selected {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    transform: translateY(-3px);
+  }
+  .action-card-title {
+    color: var(--ink);
+    text-shadow: 0 1px #ffffff60;
+  }
+  .action-art {
+    background-image: url('/art/actions-cartoon.webp');
+    mix-blend-mode: normal;
+  }
+  .action-card-foot {
+    color: var(--ink);
+    background: #fff8e8c9;
+    border-radius: 3px;
+    min-height: 21px;
+    padding: 3px 2px;
+    font-weight: 600;
+  }
+  .action-card-foot > span {
+    font-weight: 600;
+  }
+  .action-card.compact .action-card-foot {
+    min-height: 0;
+    padding: 0;
+  }
+  .queue-action {
+    color: var(--ink);
+    background: var(--card-color, var(--surface));
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px #ffffff80,
+      1px 2px 0 var(--ink);
+  }
+  .queue-action strong {
+    font-size: 7px;
+    letter-spacing: -0.1px;
+  }
+  .queue-action small {
+    color: var(--ink);
+    background: var(--surface);
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  .queue-action.concealed,
+  .deck-stack i {
+    background: #36485b url('/art/card-back-cartoon.svg') center/100% 100%;
+    border: 1.5px solid var(--ink);
+    box-shadow: 1px 2px 0 var(--ink);
+  }
+  button.primary,
+  .hand-actions .primary {
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    box-shadow: 3px 4px 0 var(--ink);
+  }
+  button.primary:hover:not(:disabled) {
+    background: #853324;
+    border-color: var(--ink);
+  }
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #244c81;
+    outline-offset: 3px;
+  }
+  .paper-dialog {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 9px;
+    box-shadow: 7px 8px 0 #302c28a6;
+  }
+  .paper-dialog::backdrop {
+    background: #302c287a;
+    backdrop-filter: none;
+  }
+  .dialog-heading {
+    border-bottom: 2px solid var(--ink);
+  }
+  .character-picker button[aria-pressed='true'],
+  .segmented button[aria-pressed='true'],
+  .difficulty-picker button[aria-pressed='true'] {
+    background: #f4d26e;
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 1px 2px 0 var(--ink);
+  }
+  .game-footer {
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 700px) {
+    .topbar {
+      padding: 0 13px;
+      border-bottom-width: 2px;
+    }
+    .topbar nav {
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .topbar nav .mobile-menu {
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      background: var(--surface);
+      margin-left: 6px;
+    }
+    .program-panel {
+      border: 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .turn-area {
+      border-top: 0;
+    }
+    .turn-prompt h2 {
+      font-size: 18px;
+    }
+    .action-card,
+    .action-card.wound {
+      box-shadow:
+        inset 0 0 0 2px #ffffff80,
+        2px 3px 0 var(--ink);
+    }
+    .action-card-foot {
+      min-height: 16px;
+      padding: 2px;
+    }
+    .queue-action strong {
+      font-size: 6px;
+    }
+  }
+}

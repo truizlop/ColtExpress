@@ -76,6 +76,7 @@ export function ProgramQueue({ o }: { o: Observation }) {
                 </span>
                 <span
                   className={'queue-action ' + (q.kind === null ? 'concealed' : '')}
+                  data-action={q.kind ?? undefined}
                   aria-label={q.kind ? ACTION_INFO[q.kind].name : 'Face-down card'}
                 >
                   {q.kind ? (

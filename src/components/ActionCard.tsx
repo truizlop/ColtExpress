@@ -28,6 +28,7 @@ export function ActionCard({
         (card.kind === 'bullet' ? 'wound ' : '') +
         (selected ? 'selected' : '')
       }
+      data-action={card.kind}
       disabled={disabled || card.kind === 'bullet'}
       onClick={onClick}
       title={info.description}
