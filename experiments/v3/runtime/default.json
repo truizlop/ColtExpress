@@ -1,0 +1,216 @@
+{
+  "provenance": {
+    "sourceSha256": "e90a72c8f0e09e349ee2572603195585f93e437b9458e2a615b2d26c6ed36b49",
+    "node": "v24.19.0",
+    "models": {
+      "experiments/v3/models/express128-release.json": "06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00"
+    }
+  },
+  "config": {
+    "name": "runtime-default",
+    "candidate": {
+      "name": "release",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "legend"
+    },
+    "opponents": [
+      {
+        "name": "release-legend",
+        "model": "experiments/v3/models/express128-release.json",
+        "difficulty": "legend"
+      }
+    ],
+    "seed": 3980000011,
+    "games": 4,
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "expert": true,
+    "lineup": "rotating",
+    "output": "/Users/tomasruizlopez/Development/ColtExpress/training/runs/v3-runtime-probe/default.json"
+  },
+  "seconds": 156.591946209,
+  "overall": {
+    "games": 4,
+    "winRate": 0,
+    "chance": 0.23749999999999996,
+    "score": 1425,
+    "wastedPerGame": 2.25,
+    "programmedPerGame": 15.75,
+    "drawsPerGame": 4.25
+  },
+  "byPlayers": {
+    "3": {
+      "games": 1,
+      "winRate": 0,
+      "chance": 0.3333333333333333,
+      "score": 750,
+      "wastedPerGame": 4,
+      "programmedPerGame": 18,
+      "drawsPerGame": 4
+    },
+    "4": {
+      "games": 1,
+      "winRate": 0,
+      "chance": 0.25,
+      "score": 550,
+      "wastedPerGame": 2,
+      "programmedPerGame": 16,
+      "drawsPerGame": 6
+    },
+    "5": {
+      "games": 1,
+      "winRate": 0,
+      "chance": 0.2,
+      "score": 1800,
+      "wastedPerGame": 2,
+      "programmedPerGame": 14,
+      "drawsPerGame": 3
+    },
+    "6": {
+      "games": 1,
+      "winRate": 0,
+      "chance": 0.16666666666666666,
+      "score": 2600,
+      "wastedPerGame": 1,
+      "programmedPerGame": 15,
+      "drawsPerGame": 4
+    }
+  },
+  "latency": {
+    "decisions": 217,
+    "mean": 145.7338564055296,
+    "p50": 0.2273750000022119,
+    "p95": 590.184500000003,
+    "max": 1177.6152920000022
+  },
+  "records": [
+    {
+      "game": 0,
+      "seed": 3980000011,
+      "players": 3,
+      "seat": 0,
+      "opponents": [
+        "release-legend",
+        "release-legend"
+      ],
+      "win": 0,
+      "score": 750,
+      "scores": [
+        750,
+        1650,
+        2750
+      ],
+      "decisions": 52,
+      "wasted": 4,
+      "programmed": 18,
+      "draws": 4,
+      "played": {
+        "shoot": 5,
+        "loot": 5,
+        "punch": 2,
+        "climb": 2,
+        "move": 3,
+        "marshal": 1
+      }
+    },
+    {
+      "game": 1,
+      "seed": 3980031348,
+      "players": 4,
+      "seat": 0,
+      "opponents": [
+        "release-legend",
+        "release-legend",
+        "release-legend"
+      ],
+      "win": 0,
+      "score": 550,
+      "scores": [
+        550,
+        3500,
+        3700,
+        1250
+      ],
+      "decisions": 59,
+      "wasted": 2,
+      "programmed": 16,
+      "draws": 6,
+      "played": {
+        "shoot": 7,
+        "punch": 2,
+        "loot": 2,
+        "climb": 3,
+        "move": 2
+      }
+    },
+    {
+      "game": 2,
+      "seed": 3980062685,
+      "players": 5,
+      "seat": 0,
+      "opponents": [
+        "release-legend",
+        "release-legend",
+        "release-legend",
+        "release-legend"
+      ],
+      "win": 0,
+      "score": 1800,
+      "scores": [
+        1800,
+        2700,
+        0,
+        2400,
+        1950
+      ],
+      "decisions": 53,
+      "wasted": 2,
+      "programmed": 14,
+      "draws": 3,
+      "played": {
+        "shoot": 6,
+        "loot": 3,
+        "climb": 3,
+        "punch": 2
+      }
+    },
+    {
+      "game": 3,
+      "seed": 3980094022,
+      "players": 6,
+      "seat": 0,
+      "opponents": [
+        "release-legend",
+        "release-legend",
+        "release-legend",
+        "release-legend",
+        "release-legend"
+      ],
+      "win": 0,
+      "score": 2600,
+      "scores": [
+        2600,
+        1250,
+        2800,
+        2900,
+        1000,
+        3200
+      ],
+      "decisions": 53,
+      "wasted": 1,
+      "programmed": 15,
+      "draws": 4,
+      "played": {
+        "shoot": 6,
+        "loot": 3,
+        "climb": 2,
+        "move": 2,
+        "punch": 2
+      }
+    }
+  ]
+}

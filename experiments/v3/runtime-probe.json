@@ -1,0 +1,49 @@
+{
+  "purpose": "Runtime-only probe on previously reserved development setups, not a new strength estimate",
+  "games_per_profile": 4,
+  "players": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expert": true,
+  "same_game_records": true,
+  "same_source_models": true,
+  "default_seconds": 156.591946209,
+  "semi64_seconds": 200.10259141600002,
+  "speedup": 0.7825583122182348,
+  "flags": [
+    "--max-semi-space-size=64"
+  ],
+  "configurations": [
+    {
+      "report": "experiments/v3/runtime/default.json",
+      "node_flags": [],
+      "source_models": {
+        "sourceSha256": "e90a72c8f0e09e349ee2572603195585f93e437b9458e2a615b2d26c6ed36b49",
+        "node": "v24.19.0",
+        "models": {
+          "experiments/v3/models/express128-release.json": "06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00"
+        }
+      },
+      "records_sha256": "6b4f920498843bbd195826e5f0a1dbd37ea0482236bb9907950781e1de6285fe"
+    },
+    {
+      "report": "experiments/v3/runtime/semi64.json",
+      "node_flags": [
+        "--max-semi-space-size=64"
+      ],
+      "source_models": {
+        "sourceSha256": "e90a72c8f0e09e349ee2572603195585f93e437b9458e2a615b2d26c6ed36b49",
+        "node": "v24.19.0",
+        "models": {
+          "experiments/v3/models/express128-release.json": "06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00"
+        }
+      },
+      "records_sha256": "6b4f920498843bbd195826e5f0a1dbd37ea0482236bb9907950781e1de6285fe"
+    }
+  ],
+  "decision": "Retain default runtime settings; no speedup was demonstrated.",
+  "limitations": "One sequential four-game comparison per setting while other training and tournament processes were running. Timings are not an isolated hardware benchmark and do not establish that either setting is universally faster."
+}
