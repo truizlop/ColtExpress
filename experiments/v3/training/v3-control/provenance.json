@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "torch": "2.14.1",
+  "numpy": "2.5.3",
+  "trainer_sha256": "2965e7765c81d14593aadc9fac7523c6eaefc4cf25e4cdf86eeddb3128051fce",
+  "bridge_sha256": "6dbeea928c3588ca398539652f1a2e15038b7f20ecd0c3def624e792e276b9c7",
+  "parent_checkpoint": "training/runs/v2-planning-league/ppo-00256.pt",
+  "parent_checkpoint_sha256": "4ec85d02cb84a013697b2ba0282f049eabb178cebd258fc6cd273e8e5eeeb189",
+  "parent_provenance": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "torch": "2.14.1",
+    "numpy": "2.5.3",
+    "trainer_sha256": "4f4f8d4227c00dda218bffbc43b987d056c928f317f62e666358268926fedc98",
+    "bridge_sha256": "6dbeea928c3588ca398539652f1a2e15038b7f20ecd0c3def624e792e276b9c7"
+  },
+  "note": "Optimizer and RNG restored with the trainer from commit 68ca46a; simulator is the frozen parent simulator. Single-thread CPU continuation."
+}
