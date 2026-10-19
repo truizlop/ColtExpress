@@ -1,0 +1,25 @@
+{
+  "trajectory_checks": [
+    {
+      "simulators": 1,
+      "games": 20,
+      "same_records": true,
+      "unique_episode_ids": true,
+      "prescribed_game_seeds": true
+    },
+    {
+      "simulators": 3,
+      "games": 20,
+      "same_records": true,
+      "unique_episode_ids": true,
+      "prescribed_game_seeds": true
+    }
+  ],
+  "resume_simulators": 2,
+  "resume_maximum_weight_difference": 0.0,
+  "resume_decisions_match": true,
+  "resume_games_match": true,
+  "passed": true,
+  "trainer_sha256": "b5fc4a08103e37a1535e1979cbbf81d73260ea2c156d0471930f0fe56972df11",
+  "bridge_sha256": "c155e0116b8b6e7edf6d5e7d3e05259e6144fa0ab8e65283ee355acf47254a11"
+}

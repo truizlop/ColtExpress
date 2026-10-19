@@ -13,6 +13,8 @@ import math
 import shutil
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, wait
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +24,91 @@ from torch.distributions import Categorical
 from train import Bridge
 
 STATE_DIM, ACTION_DIM = 1280, 192
+
+
+class SimulatorPool:
+    """Parallel independent games; merge in worker order for deterministic learning.
+
+    A single worker is an exact transport passthrough. Multiple workers preserve
+    the prescribed set of game seeds, but use separate opponent RNG streams.
+    Worker count is therefore part of the resumable training configuration.
+    """
+
+    def __init__(self, node, script, workers=1):
+        if workers < 1:
+            raise ValueError("Simulator count must be positive")
+        self.workers = workers
+        self.bridges = [Bridge(node, script) for _ in range(workers)]
+        self.executor = ThreadPoolExecutor(max_workers=workers)
+        self.offsets = []
+        self.routes = {}
+
+    def _send_all(self, messages):
+        futures = [
+            self.executor.submit(bridge.send, msg)
+            for bridge, msg in zip(self.bridges, messages)
+        ]
+        wait(futures)
+        return [future.result() for future in futures]
+
+    def send(self, msg):
+        if self.workers == 1 or msg["cmd"] in {"parity", "probes"}:
+            return self.bridges[0].send(msg)
+        if msg["cmd"] == "start":
+            batch = msg.get("batch", 64)
+            if batch < self.workers:
+                raise ValueError("Batch must contain at least one game per simulator")
+            boundaries = [batch * i // self.workers for i in range(self.workers + 1)]
+            self.offsets = boundaries[:-1]
+            self.routes = {
+                env: (worker, env - first)
+                for worker, (first, end) in enumerate(pairwise(boundaries))
+                for env in range(first, end)
+            }
+            messages = [
+                {
+                    **msg,
+                    "batch": end - first,
+                    "seed": msg.get("seed", 1) + first * 7919,
+                }
+                for first, end in pairwise(boundaries)
+            ]
+        elif msg["cmd"] == "step":
+            choices = [[] for _ in self.bridges]
+            for env, action in msg["choices"]:
+                worker, local = self.routes[env]
+                choices[worker].append([local, action])
+            messages = [{**msg, "choices": part} for part in choices]
+        else:
+            results = self._send_all([msg] * self.workers)
+            if any(result != results[0] for result in results[1:]):
+                raise RuntimeError("Simulator acknowledgements differ")
+            return results[0]
+        results = self._send_all(messages)
+        return {
+            "rows": [
+                {
+                    **row,
+                    "env": row["env"] + self.offsets[worker],
+                    "episode": row["episode"] * self.workers + worker,
+                }
+                for worker, result in enumerate(results)
+                for row in result["rows"]
+            ],
+            "completed": [
+                {**row, "episode": row["episode"] * self.workers + worker}
+                for worker, result in enumerate(results)
+                for row in result["completed"]
+            ],
+        }
+
+    def close(self):
+        try:
+            futures = [self.executor.submit(bridge.close) for bridge in self.bridges]
+            for future in futures:
+                future.result()
+        finally:
+            self.executor.shutdown(wait=True)
 
 
 class PolicyV2(nn.Module):
@@ -202,6 +289,8 @@ def train(args):
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     device = torch.device(args.device)
+    if not 1 <= args.simulators <= args.batch:
+        raise ValueError("Simulator count must be between one and the batch size")
     if args.behavior_temperature <= 0 or not math.isfinite(args.behavior_temperature):
         raise ValueError("Behavior temperature must be positive and finite")
     for key in [
@@ -259,6 +348,7 @@ def train(args):
             ("value_only", False),
             ("expert_fraction", 0.15),
             ("anchor_fraction", None),
+            ("simulators", 1),
         ]:
             if saved["config"].get(key, default) != getattr(args, key):
                 raise ValueError(f"Resume config mismatch: {key}")
@@ -294,7 +384,7 @@ def train(args):
                 indent=2,
             )
         )
-    bridge = Bridge(args.node, out / "bridge-source.mjs")
+    bridge = SimulatorPool(args.node, out / "bridge-source.mjs", args.simulators)
     anchors = list(args.anchor or [])
     if anchors or pool:
         bridge.send(
@@ -475,6 +565,7 @@ def train(args):
                     "behaviorTemperature": args.behavior_temperature,
                     "expertFraction": args.expert_fraction,
                     "anchorFraction": args.anchor_fraction,
+                    "simulators": args.simulators,
                     "human_evaluation": False,
                 }
                 net.export(ck.with_suffix(".json"), steps, ck.name, meta)
@@ -562,6 +653,7 @@ def parser():
     p.add_argument("--seed", type=int, default=704791)
     p.add_argument("--device", choices=["cpu", "mps"], default="cpu")
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--simulators", type=int, default=1)
     p.add_argument("--players", type=int)
     p.add_argument("--learner-fraction", type=float, default=0.5)
     p.add_argument("--strategist-fraction", type=float, default=0.15)
