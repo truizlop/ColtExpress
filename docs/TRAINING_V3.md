@@ -1,0 +1,45 @@
+# Champion continuation campaign
+
+This campaign began on 2026-10-19 after the request to keep improving the model. The frozen opponent is the shipped Express128 planning-league model, SHA-256 `06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00`. New training starts from its actual PyTorch checkpoint; model layers were checked against the shipped JSON before starting. No new weights have been promoted at campaign initialization.
+
+## Experiments
+
+The control restores iteration 256, including optimizer, random state and the original league history. Its initial stopping point is iteration 512, with the original 1,024-iteration learning-rate schedule. This adds 24,576 games if completed. Its frozen simulator remains unchanged.
+
+The challenger starts a new fine-tuning branch from the same weights. It trains against the frozen champion, older learned models, tactical players and occasional four-world planners using the champion network. Expert probability rises from 15% to 50% for 3–6-player games. Two-player team games remain standard. Half of learned-opponent selections come from permanent anchors when checkpoint opponents are available, so anchors do not become rarer as the history grows. This probability is conditional on selecting a learned opponent, not a fraction of all seats.
+
+The challenger uses behavior temperature 0.5, entropy coefficient 0.01 and a lower learning rate, initially 0.00004. These are hypotheses about improving near-greedy browser play, not evidence of strength. Its initial budget is 256 batches of 96 games (24,576 games), with a preserved 512-iteration learning-rate schedule. Both branches save every 64 iterations. Only completed counters will be reported as training totals.
+
+```sh
+pnpm ai:build
+.venv/bin/python training/verify_curriculum.py
+
+.venv/bin/python training/train_v2.py --mode ppo --width 128 \
+  --iterations 512 --stop-after 256 --batch 96 --threads 1 --seed 19000417 \
+  --lr .00004 --lr-final .00001 --entropy .01 --behavior-temperature .5 \
+  --gae-lambda .98 --score-mix .1 --learner-fraction .35 \
+  --strategist-fraction .15 --planner-fraction .04 \
+  --planner-model experiments/v3/models/express128-release.json \
+  --expert-fraction .5 --anchor-fraction .5 --pool-size 8 --save-every 64 \
+  --anchor experiments/v3/models/express128-release.json experiments/v2/models/express64-release.json \
+  --resume training/runs/v2-planning-league/ppo-00256.pt \
+  --output training/runs/v3-champion-league
+```
+
+`--restore` validates the two new curriculum settings as well as the existing training settings. Omitting the new settings preserves the old sampling sequence. Verification compared 32 full legacy games, tested extreme expert/anchor probabilities in 48 games, and compared uninterrupted versus restored training with exactly equal final weights and decision counts. New metrics report completed games by player count and variant.
+
+## Selection and independent evaluation
+
+The [reserved protocol](../experiments/v3/plan.json) is written before evaluation. It checks exact game-seed overlap against planned historical and current training, search-data games and the previous campaign's reserved evaluation families. The evaluator rejects changed baseline weights or game/AI/arena source.
+
+1. A 600-game fast-policy screen (240 standard, 240 expert, 120 team) diagnoses checkpoints against a fixed mixed population. It cannot establish that Legend improved.
+2. Development compares actual browser Legend policies against the frozen current Legend in every other seat: 120 standard, 120 expert and 40 team games. Select using the equal-weight standard/expert score, with team results reported separately.
+3. Freeze one selected candidate before 840 fresh games (480 standard, 240 expert, 120 team), plus the same games for the released champion. Promotion requires a positive lower endpoint of the paired 95% bootstrap interval for the equal-weight standard/expert gain. No mode may regress by more than five percentage points, including teams. Otherwise preserve the current release.
+
+```sh
+.venv/bin/python training/campaign_v3.py --phase screen --jobs 4
+.venv/bin/python training/campaign_v3.py --phase development \
+  --candidate challenger-128 --model training/runs/v3-champion-league/ppo-00128.json --jobs 4
+```
+
+Each run saves exact settings, model/source hashes and complete per-game outcomes. Evaluation uses the same `difficultyChoice` function as the web worker, with unchanged search budgets. Training volume, self-play reward and selected development wins are not human-strength evidence.

@@ -1,0 +1,143 @@
+{
+  "purpose": "Continue training the frozen Express128 champion and require independent evidence before promotion",
+  "baseline": "experiments/v3/models/express128-release.json",
+  "baseline_sha256": "06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00",
+  "arena_source_sha256": "e90a72c8f0e09e349ee2572603195585f93e437b9458e2a615b2d26c6ed36b49",
+  "training": {
+    "control": {
+      "run": "training/runs/v3-control",
+      "restored_iteration": 256,
+      "initial_stop": 512,
+      "maximum_iteration": 1024,
+      "batch": 96
+    },
+    "champion_league": {
+      "run": "training/runs/v3-champion-league",
+      "initial_stop": 256,
+      "maximum_iteration": 512,
+      "batch": 96
+    }
+  },
+  "suites": {
+    "screen": {
+      "standard": {
+        "seed": 3900000011,
+        "games": 240,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": false
+      },
+      "expert": {
+        "seed": 3920000011,
+        "games": 240,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": true
+      },
+      "team": {
+        "seed": 3940000011,
+        "games": 120,
+        "players": [
+          2
+        ],
+        "expert": false
+      }
+    },
+    "development": {
+      "standard": {
+        "seed": 3960000011,
+        "games": 120,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": false
+      },
+      "expert": {
+        "seed": 3980000011,
+        "games": 120,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": true
+      },
+      "team": {
+        "seed": 4000000011,
+        "games": 40,
+        "players": [
+          2
+        ],
+        "expert": false
+      }
+    },
+    "holdout": {
+      "standard": {
+        "seed": 4020000011,
+        "games": 480,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": false
+      },
+      "expert": {
+        "seed": 4040000011,
+        "games": 240,
+        "players": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "expert": true
+      },
+      "team": {
+        "seed": 4060000011,
+        "games": 120,
+        "players": [
+          2
+        ],
+        "expert": false
+      }
+    }
+  },
+  "screen": "Fast Bandit policy versus fixed learned and scripted opponents. Diagnostic only; cannot justify a release.",
+  "development": "Actual browser Legend against the frozen current Legend in every other seat. Select on the equal-weight average of standard and expert; team is a separate guardrail.",
+  "holdout": "Evaluate one selected frozen candidate and the released champion on matching fresh setups using the actual browser Legend function. Do not tune to these outcomes.",
+  "promotion_rule": "Paired 95% stratified bootstrap interval for the equal-weight standard/expert winning-credit gain must exclude zero; no individual mode may decline by more than 5 percentage points, including teams. Otherwise retain the release.",
+  "seed_audit": {
+    "planned_training_seeds": 1266389,
+    "training_configs": [
+      "training/runs/v2-planning-league/config.json",
+      "training/runs/v2-mps-benchmark2/config.json",
+      "training/runs/v2-distill/config.json",
+      "training/runs/v3-champion-league/config.json",
+      "training/runs/v2-mps-benchmark/config.json",
+      "training/runs/v2-value-smoke/config.json",
+      "training/runs/v2-value-calibration/config.json",
+      "training/runs/v2-main/config.json",
+      "training/runs/v2-planner-smoke/config.json",
+      "training/runs/v2-control/config.json",
+      "training/runs/v2-qtrace/config.json",
+      "training/runs/v2-main-fast/config.json",
+      "training/runs/v3-control/config.json"
+    ],
+    "disjoint_from_training_and_v2_reserved_seeds": true
+  },
+  "human_strength_claim": false
+}

@@ -19,6 +19,8 @@ let envs: Env[] = [],
   episode = 0,
   rng = seeded(1),
   pool: Model[] = [],
+  anchorCount = 0,
+  reportSetups = false,
   completed: unknown[] = [],
   runningSeed = 1,
   featureVersion = 1,
@@ -58,6 +60,7 @@ function settle(e: Env) {
     winners: e.state.winners,
     scores: e.state.scores,
     policies: e.policies,
+    ...(reportSetups ? { expert: e.state.config.expert } : {}),
   });
 }
 function response() {
@@ -95,6 +98,7 @@ for await (const line of rl) {
       completed = [];
       featureVersion = msg.featureVersion ?? 1;
       trainingMode = msg.mode ?? 'imitation';
+      reportSetups = msg.reportSetups ?? false;
       rng = seeded(msg.seed ?? 1);
       runningSeed = msg.seed ?? 1;
       for (let id = 0; id < (msg.batch ?? 64); id++) {
@@ -102,7 +106,7 @@ for await (const line of rl) {
         const state = createGame({
           players,
           seed: runningSeed + id * 7919,
-          expert: msg.expert ?? (players > 2 && rng() < 0.15),
+          expert: msg.expert ?? (players > 2 && rng() < (msg.expertFraction ?? 0.15)),
         });
         const policies = state.players.map(() => {
           const r = rng();
@@ -113,8 +117,20 @@ for await (const line of rl) {
               return 'planner';
             }
             if (rng() < (msg.strategistFraction ?? 0)) return 'strategist';
-            if (pool.length && rng() < 0.8)
-              return `past:${Math.floor(rng() * pool.length)}:${rng() < 0.75 ? 0.08 : 0.7}`;
+            if (pool.length && rng() < 0.8) {
+              // Keep permanent anchors represented as the checkpoint history grows.
+              // Omission preserves the original RNG sequence for legacy restores.
+              let first = 0,
+                count = pool.length;
+              if (msg.anchorFraction != null && anchorCount > 0 && anchorCount < pool.length) {
+                if (rng() < msg.anchorFraction) count = anchorCount;
+                else {
+                  first = anchorCount;
+                  count = pool.length - anchorCount;
+                }
+              }
+              return `past:${first + Math.floor(rng() * count)}:${rng() < 0.75 ? 0.08 : 0.7}`;
+            }
             return ['tactical', 'aggressive', 'greedy'][Math.floor(rng() * 3)];
           }
           return msg.mode === 'imitation' || r < 0.65
@@ -154,6 +170,9 @@ for await (const line of rl) {
       console.log(JSON.stringify({ ok: true }));
     } else if (msg.cmd === 'pool') {
       pool = msg.paths.map((p: string) => JSON.parse(fs.readFileSync(p, 'utf8')));
+      anchorCount = msg.anchorCount ?? 0;
+      if (!Number.isInteger(anchorCount) || anchorCount < 0 || anchorCount > pool.length)
+        throw new Error('Invalid anchor count');
       console.log(JSON.stringify({ ok: true, pool: pool.length }));
     } else if (msg.cmd === 'probes') {
       const observations = [];

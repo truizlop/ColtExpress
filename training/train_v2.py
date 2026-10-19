@@ -123,6 +123,9 @@ def collect(bridge, net, args, iteration, device):
             "learnerFraction": args.learner_fraction,
             "strategistFraction": args.strategist_fraction,
             "plannerFraction": args.planner_fraction,
+            "expertFraction": args.expert_fraction,
+            "anchorFraction": args.anchor_fraction,
+            "reportSetups": True,
             "featureVersion": 2,
         }
     )
@@ -201,6 +204,16 @@ def train(args):
     device = torch.device(args.device)
     if args.behavior_temperature <= 0 or not math.isfinite(args.behavior_temperature):
         raise ValueError("Behavior temperature must be positive and finite")
+    for key in [
+        "expert_fraction",
+        "anchor_fraction",
+        "learner_fraction",
+        "strategist_fraction",
+        "planner_fraction",
+    ]:
+        value = getattr(args, key)
+        if value is not None and not 0 <= value <= 1:
+            raise ValueError(f"{key} must be between zero and one")
     if args.value_only and args.mode != "ppo":
         raise ValueError("Value recalibration requires PPO-mode trajectories")
     net = PolicyV2(args.width).to(device)
@@ -244,6 +257,8 @@ def train(args):
             ("planner_model", None),
             ("behavior_temperature", 1.0),
             ("value_only", False),
+            ("expert_fraction", 0.15),
+            ("anchor_fraction", None),
         ]:
             if saved["config"].get(key, default) != getattr(args, key):
                 raise ValueError(f"Resume config mismatch: {key}")
@@ -282,7 +297,9 @@ def train(args):
     bridge = Bridge(args.node, out / "bridge-source.mjs")
     anchors = list(args.anchor or [])
     if anchors or pool:
-        bridge.send({"cmd": "pool", "paths": anchors + pool})
+        bridge.send(
+            {"cmd": "pool", "paths": anchors + pool, "anchorCount": len(anchors)}
+        )
     if args.planner_fraction:
         if not args.planner_model:
             raise ValueError("--planner-fraction requires --planner-model")
@@ -427,6 +444,14 @@ def train(args):
                     )
                 ),
             }
+            if all("expert" in t for t in finished):
+                metrics["games_by_setup"] = {
+                    f"{n}-{mode}": sum(
+                        t["players"] == n and t["expert"] == expert for t in finished
+                    )
+                    for n in range(2, 7)
+                    for mode, expert in [("standard", False), ("expert", True)]
+                }
             history.append(metrics)
             print(json.dumps(metrics), flush=True)
             if (
@@ -448,6 +473,8 @@ def train(args):
                     "featureVersion": 2,
                     "valueOnly": args.value_only,
                     "behaviorTemperature": args.behavior_temperature,
+                    "expertFraction": args.expert_fraction,
+                    "anchorFraction": args.anchor_fraction,
                     "human_evaluation": False,
                 }
                 net.export(ck.with_suffix(".json"), steps, ck.name, meta)
@@ -473,7 +500,13 @@ def train(args):
                 )
                 (out / "metrics.json").write_text(json.dumps(history, indent=2))
                 if args.mode == "ppo":
-                    bridge.send({"cmd": "pool", "paths": anchors + pool})
+                    bridge.send(
+                        {
+                            "cmd": "pool",
+                            "paths": anchors + pool,
+                            "anchorCount": len(anchors),
+                        }
+                    )
             if args.stop_after is not None and iteration + 1 >= args.stop_after:
                 break
         # A small automatic parity gate; the release verifier adds 100 probes.
@@ -534,6 +567,12 @@ def parser():
     p.add_argument("--strategist-fraction", type=float, default=0.15)
     p.add_argument("--planner-fraction", type=float, default=0.0)
     p.add_argument("--planner-model")
+    p.add_argument("--expert-fraction", type=float, default=0.15)
+    p.add_argument(
+        "--anchor-fraction",
+        type=float,
+        help="Probability of selecting a permanent anchor within the learned-opponent pool",
+    )
     p.add_argument("--behavior-temperature", type=float, default=1.0)
     p.add_argument("--value-only", action="store_true")
     p.add_argument("--pool-size", type=int, default=16)

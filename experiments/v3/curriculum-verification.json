@@ -1,0 +1,7 @@
+{
+  "legacy_trajectory_games": 32,
+  "curriculum_extreme_games": 48,
+  "resume_weight_difference": 0.0,
+  "resume_decisions_match": true,
+  "passed": true
+}
