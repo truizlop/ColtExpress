@@ -1,0 +1,23 @@
+{
+  "name": "control-384-team",
+  "candidate": {
+    "name": "control-384",
+    "model": "training/runs/v3-control/ppo-00384.json",
+    "difficulty": "legend"
+  },
+  "opponents": [
+    {
+      "name": "release-legend",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "legend"
+    }
+  ],
+  "seed": 4000000011,
+  "games": 40,
+  "players": [
+    2
+  ],
+  "expert": false,
+  "lineup": "rotating",
+  "output": "experiments/v3/development/control-384-team.json"
+}
