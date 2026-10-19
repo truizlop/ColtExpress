@@ -1,0 +1,23 @@
+{
+  "name": "champion-64-team",
+  "candidate": {
+    "name": "champion-64",
+    "model": "training/runs/v3-champion-league/ppo-00064.json",
+    "difficulty": "legend"
+  },
+  "opponents": [
+    {
+      "name": "release-legend",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "legend"
+    }
+  ],
+  "seed": 4000000011,
+  "games": 40,
+  "players": [
+    2
+  ],
+  "expert": false,
+  "lineup": "rotating",
+  "output": "experiments/v3/development/champion-64-team.json"
+}

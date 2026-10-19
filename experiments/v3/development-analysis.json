@@ -1,0 +1,314 @@
+{
+  "method": "20,000 paired bootstrap resamples within player-count and variant strata; primary score weights standard and expert equally. Teams reported separately.",
+  "scope": "Fixed engine opponents; does not estimate human strength. Screen/development are selected-on results.",
+  "comparisons": [
+    {
+      "candidate": "release",
+      "phase": "development",
+      "primary_standard_expert": {
+        "candidate": 0.24583333333333335,
+        "reference": 0.24583333333333335,
+        "paired_difference": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "suites": {
+        "standard": {
+          "games": 120,
+          "candidate": {
+            "mean": 0.21666666666666667,
+            "ci95": [
+              0.15,
+              0.2916666666666667
+            ]
+          },
+          "reference": {
+            "mean": 0.21666666666666667,
+            "ci95": [
+              0.15,
+              0.2916666666666667
+            ]
+          },
+          "paired_difference": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "by_players": {
+            "3": {
+              "games": 30,
+              "candidate": 0.26666666666666666,
+              "reference": 0.26666666666666666
+            },
+            "4": {
+              "games": 30,
+              "candidate": 0.26666666666666666,
+              "reference": 0.26666666666666666
+            },
+            "5": {
+              "games": 30,
+              "candidate": 0.1,
+              "reference": 0.1
+            },
+            "6": {
+              "games": 30,
+              "candidate": 0.23333333333333334,
+              "reference": 0.23333333333333334
+            }
+          },
+          "candidate_score": 1897.9166666666667,
+          "reference_score": 1897.9166666666667,
+          "candidate_wasted": 1.975,
+          "reference_wasted": 1.975
+        },
+        "expert": {
+          "games": 120,
+          "candidate": {
+            "mean": 0.275,
+            "ci95": [
+              0.2,
+              0.35
+            ]
+          },
+          "reference": {
+            "mean": 0.275,
+            "ci95": [
+              0.2,
+              0.35
+            ]
+          },
+          "paired_difference": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "by_players": {
+            "3": {
+              "games": 30,
+              "candidate": 0.5,
+              "reference": 0.5
+            },
+            "4": {
+              "games": 30,
+              "candidate": 0.1,
+              "reference": 0.1
+            },
+            "5": {
+              "games": 30,
+              "candidate": 0.23333333333333334,
+              "reference": 0.23333333333333334
+            },
+            "6": {
+              "games": 30,
+              "candidate": 0.26666666666666666,
+              "reference": 0.26666666666666666
+            }
+          },
+          "candidate_score": 1939.1666666666667,
+          "reference_score": 1939.1666666666667,
+          "candidate_wasted": 1.7833333333333334,
+          "reference_wasted": 1.7833333333333334
+        },
+        "team": {
+          "games": 40,
+          "candidate": {
+            "mean": 0.475,
+            "ci95": [
+              0.325,
+              0.625
+            ]
+          },
+          "reference": {
+            "mean": 0.475,
+            "ci95": [
+              0.325,
+              0.625
+            ]
+          },
+          "paired_difference": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "by_players": {
+            "2": {
+              "games": 40,
+              "candidate": 0.475,
+              "reference": 0.475
+            }
+          },
+          "candidate_score": 2400.0,
+          "reference_score": 2400.0,
+          "candidate_wasted": 2.425,
+          "reference_wasted": 2.425
+        }
+      },
+      "mode_guardrails_passed": true,
+      "promotion_eligible": false
+    },
+    {
+      "candidate": "champion-64",
+      "phase": "development",
+      "primary_standard_expert": {
+        "candidate": 0.23333333333333334,
+        "reference": 0.24583333333333335,
+        "paired_difference": {
+          "mean": -0.0125,
+          "ci95": [
+            -0.07916666666666666,
+            0.05416666666666667
+          ]
+        }
+      },
+      "suites": {
+        "standard": {
+          "games": 120,
+          "candidate": {
+            "mean": 0.225,
+            "ci95": [
+              0.15833333333333333,
+              0.3
+            ]
+          },
+          "reference": {
+            "mean": 0.21666666666666667,
+            "ci95": [
+              0.15,
+              0.2916666666666667
+            ]
+          },
+          "paired_difference": {
+            "mean": 0.008333333333333333,
+            "ci95": [
+              -0.08333333333333333,
+              0.1
+            ]
+          },
+          "by_players": {
+            "3": {
+              "games": 30,
+              "candidate": 0.4,
+              "reference": 0.26666666666666666
+            },
+            "4": {
+              "games": 30,
+              "candidate": 0.2,
+              "reference": 0.26666666666666666
+            },
+            "5": {
+              "games": 30,
+              "candidate": 0.06666666666666667,
+              "reference": 0.1
+            },
+            "6": {
+              "games": 30,
+              "candidate": 0.23333333333333334,
+              "reference": 0.23333333333333334
+            }
+          },
+          "candidate_score": 1932.9166666666667,
+          "reference_score": 1897.9166666666667,
+          "candidate_wasted": 1.8083333333333333,
+          "reference_wasted": 1.975
+        },
+        "expert": {
+          "games": 120,
+          "candidate": {
+            "mean": 0.24166666666666667,
+            "ci95": [
+              0.16666666666666666,
+              0.31666666666666665
+            ]
+          },
+          "reference": {
+            "mean": 0.275,
+            "ci95": [
+              0.2,
+              0.35
+            ]
+          },
+          "paired_difference": {
+            "mean": -0.03333333333333333,
+            "ci95": [
+              -0.13333333333333333,
+              0.06666666666666667
+            ]
+          },
+          "by_players": {
+            "3": {
+              "games": 30,
+              "candidate": 0.36666666666666664,
+              "reference": 0.5
+            },
+            "4": {
+              "games": 30,
+              "candidate": 0.2,
+              "reference": 0.1
+            },
+            "5": {
+              "games": 30,
+              "candidate": 0.26666666666666666,
+              "reference": 0.23333333333333334
+            },
+            "6": {
+              "games": 30,
+              "candidate": 0.13333333333333333,
+              "reference": 0.26666666666666666
+            }
+          },
+          "candidate_score": 1937.5,
+          "reference_score": 1939.1666666666667,
+          "candidate_wasted": 1.975,
+          "reference_wasted": 1.7833333333333334
+        },
+        "team": {
+          "games": 40,
+          "candidate": {
+            "mean": 0.6,
+            "ci95": [
+              0.45,
+              0.75
+            ]
+          },
+          "reference": {
+            "mean": 0.475,
+            "ci95": [
+              0.325,
+              0.625
+            ]
+          },
+          "paired_difference": {
+            "mean": 0.125,
+            "ci95": [
+              -0.075,
+              0.325
+            ]
+          },
+          "by_players": {
+            "2": {
+              "games": 40,
+              "candidate": 0.6,
+              "reference": 0.475
+            }
+          },
+          "candidate_score": 2617.5,
+          "reference_score": 2400.0,
+          "candidate_wasted": 2.325,
+          "reference_wasted": 2.425
+        }
+      },
+      "mode_guardrails_passed": true,
+      "promotion_eligible": false
+    }
+  ]
+}
