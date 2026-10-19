@@ -1,0 +1,26 @@
+{
+  "name": "control-448-standard",
+  "candidate": {
+    "name": "control-448",
+    "model": "training/runs/v3-control/ppo-00448.json",
+    "difficulty": "legend"
+  },
+  "opponents": [
+    {
+      "name": "release-legend",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "legend"
+    }
+  ],
+  "seed": 3960000011,
+  "games": 120,
+  "players": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expert": false,
+  "lineup": "rotating",
+  "output": "experiments/v3/development/control-448-standard.json"
+}
