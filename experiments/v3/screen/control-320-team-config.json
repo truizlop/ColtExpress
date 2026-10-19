@@ -1,0 +1,37 @@
+{
+  "name": "control-320-team",
+  "candidate": {
+    "name": "control-320",
+    "model": "training/runs/v3-control/ppo-00320.json",
+    "difficulty": "bandit"
+  },
+  "opponents": [
+    {
+      "name": "release-bandit",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "bandit"
+    },
+    {
+      "name": "release-greedy",
+      "model": "experiments/v3/models/express128-release.json",
+      "temperature": 0.08
+    },
+    {
+      "name": "old-release",
+      "model": "experiments/v2/models/express64-release.json",
+      "temperature": 0.08
+    },
+    {
+      "name": "strategist",
+      "baseline": "strategist"
+    }
+  ],
+  "seed": 3940000011,
+  "games": 120,
+  "players": [
+    2
+  ],
+  "expert": false,
+  "lineup": "rotating",
+  "output": "experiments/v3/screen/control-320-team.json"
+}
