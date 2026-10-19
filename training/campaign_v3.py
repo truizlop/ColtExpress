@@ -158,6 +158,18 @@ def main():
             )
         )
         return
+    if args.phase == "holdout":
+        selected = json.loads((EXP / "selection.json").read_text())
+        if args.candidate != "release":
+            assert args.candidate == selected["candidate"]
+            assert args.model == selected["model"]
+            assert (
+                hashlib.sha256((ROOT / args.model).read_bytes()).hexdigest()
+                == selected["sha256"]
+            )
+        else:
+            assert args.model == BASELINE
+        assert selected["source_sha256"] == source_hash()
     profile = "bandit" if args.phase == "screen" else "legend"
     opponents = [{"name": "release-legend", "model": BASELINE, "difficulty": "legend"}]
     if args.phase == "screen":
