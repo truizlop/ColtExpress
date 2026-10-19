@@ -1,0 +1,40 @@
+{
+  "name": "champion-192-standard",
+  "candidate": {
+    "name": "champion-192",
+    "model": "training/runs/v3-champion-league/ppo-00192.json",
+    "difficulty": "bandit"
+  },
+  "opponents": [
+    {
+      "name": "release-bandit",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "bandit"
+    },
+    {
+      "name": "release-greedy",
+      "model": "experiments/v3/models/express128-release.json",
+      "temperature": 0.08
+    },
+    {
+      "name": "old-release",
+      "model": "experiments/v2/models/express64-release.json",
+      "temperature": 0.08
+    },
+    {
+      "name": "strategist",
+      "baseline": "strategist"
+    }
+  ],
+  "seed": 3900000011,
+  "games": 240,
+  "players": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expert": false,
+  "lineup": "rotating",
+  "output": "experiments/v3/screen/champion-192-standard.json"
+}
