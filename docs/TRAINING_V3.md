@@ -43,3 +43,21 @@ The [reserved protocol](../experiments/v3/plan.json) is written before evaluatio
 ```
 
 Each run saves exact settings, model/source hashes and complete per-game outcomes. Evaluation uses the same `difficultyChoice` function as the web worker, with unchanged search budgets. Training volume, self-play reward and selected development wins are not human-strength evidence.
+
+## Early development observations
+
+These are intermediate, selected-on comparisons; no candidate has passed the independent release gate.
+
+| Checkpoint | Additional training games | Fast standard/expert average | Paired gain vs release, 95% interval |
+| --- | ---: | ---: | ---: |
+| Released champion | — | 25.94% | — |
+| Control, iteration 320 | 6,144 | 25.94% | 0.00 pp (−4.17 to +4.06) |
+| Control, iteration 384 | 12,288 | 26.04% | +0.10 pp (−4.48 to +4.69) |
+| Control, iteration 448 | 18,432 | 28.02% | +2.08 pp (−2.08 to +6.25) |
+| Champion league, iteration 64 | 6,144 | 27.71% | +1.77 pp (−2.29 to +5.73) |
+
+The first control checkpoint's full Legend standard suite scored 18.33% versus the reference's 21.67%, despite matching it in the fast-policy screen. Expert and team results for that checkpoint were still pending when this observation was recorded. This is why the fast screen is only diagnostic. The early champion-league checkpoint and the later control checkpoint were added to full Legend comparisons rather than assuming the newest weights would be strongest. The [screen analysis](../experiments/v3/screen-analysis.json) contains complete mode and player-count breakdowns.
+
+At its first checkpoint, the new curriculum completed 6,144 games: 1,234 two-player games and 4,910 games at 3–6 players, of which 2,464 used expert rules. This verifies the intended approximately equal standard/expert coverage outside the team variant. The branch changes several training settings together; these comparisons do not isolate the causal effect of each individual setting.
+
+A runtime-only pilot compared default Node memory settings with `--max-semi-space-size=64` on four identical expert games covering 3–6 players. Both produced exactly the same game records and source/model hashes. Recorded game times were 156.6 and 200.1 seconds respectively. No speedup was demonstrated, so the runtime settings remain unchanged. This sequential pilot ran alongside other training and tournaments and is not an isolated hardware benchmark. [Runtime evidence](../experiments/v3/runtime-probe.json).

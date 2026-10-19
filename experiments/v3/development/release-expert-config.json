@@ -1,0 +1,26 @@
+{
+  "name": "release-expert",
+  "candidate": {
+    "name": "release",
+    "model": "experiments/v3/models/express128-release.json",
+    "difficulty": "legend"
+  },
+  "opponents": [
+    {
+      "name": "release-legend",
+      "model": "experiments/v3/models/express128-release.json",
+      "difficulty": "legend"
+    }
+  ],
+  "seed": 3980000011,
+  "games": 120,
+  "players": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expert": true,
+  "lineup": "rotating",
+  "output": "experiments/v3/development/release-expert.json"
+}
