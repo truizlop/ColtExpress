@@ -4,7 +4,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from analyze_v3 import compare
+from analyze_v3 import compare, selection_order
 
 
 def reports(std=(1, 0), expert=(1, 0), team=(1, 0)):
@@ -70,6 +70,24 @@ class ReleaseGate(unittest.TestCase):
         )
         self.assertFalse(r["mode_guardrails_passed"])
         self.assertFalse(r["promotion_eligible"])
+
+    def test_selection_skips_higher_average_with_mode_regression(self):
+        unsafe = self.evaluate(reports(team=(0, 1)))
+        safe = self.evaluate(reports((0.5, 0), (0.5, 0)))
+        unsafe["candidate"], safe["candidate"] = "unsafe", "safe"
+        self.assertGreater(
+            unsafe["primary_standard_expert"]["candidate"],
+            safe["primary_standard_expert"]["candidate"],
+        )
+        self.assertEqual(selection_order([unsafe, safe])[0]["candidate"], "safe")
+
+    def test_selection_keeps_release_on_an_exact_tie(self):
+        candidate = self.evaluate(reports((0.5, 0.5), (0.5, 0.5), (0.5, 0.5)))
+        release = copy.deepcopy(candidate)
+        release["candidate"] = "release"
+        self.assertEqual(
+            selection_order([candidate, release])[0]["candidate"], "release"
+        )
 
     def test_mismatched_game_seed_is_rejected(self):
         data = copy.deepcopy(reports())

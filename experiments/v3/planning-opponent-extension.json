@@ -16,8 +16,8 @@
   "expert_fraction": 0.5,
   "anchor_fraction": 0.5,
   "behavior_temperature": 0.3,
-  "lr": 8e-05,
-  "lr_final": 2e-05,
+  "lr": 8e-5,
+  "lr_final": 2e-5,
   "entropy": 0.01,
   "pool_size": 8,
   "save_every": 32,
@@ -30,5 +30,17 @@
     "previous_reserved_collisions": [],
     "passed": true
   },
-  "evaluation": "Use the existing development suites. Final holdouts remain untouched; freeze one selected candidate and retain the original promotion rule."
+  "evaluation": "Use the existing development suites. Final holdouts remain untouched; freeze one selected candidate and retain the original promotion rule.",
+  "screen_checkpoints": [32, 64, 96, 128],
+  "development_checkpoints": [64, 128],
+  "development_wait_for": [
+    "release",
+    "control-320",
+    "control-384",
+    "control-448",
+    "control-512",
+    "champion-64",
+    "champion-128",
+    "champion-256"
+  ]
 }

@@ -9,13 +9,25 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "experiments/v3"
 PARENT = {"games": 24576, "decisions": 1647150, "iteration": 256, "seconds": 2947.87}
 branches = []
-for run in ["v3-control", "v3-champion-league"]:
+plan = json.loads((OUT / "plan.json").read_text())
+runs = {
+    "v3-control": plan["training"]["control"]["initial_stop"],
+    "v3-champion-league": plan["training"]["champion_league"]["initial_stop"],
+}
+extension = OUT / "planning-opponent-extension.json"
+if extension.exists():
+    extra = json.loads(extension.read_text())
+    runs[Path(extra["run"]).name] = extra["initial_stop"]
+for run, minimum_iteration in runs.items():
     source = ROOT / "training/runs" / run
     config = json.loads((source / "config.json").read_text())
     history = json.loads((source / "metrics.json").read_text())
     last = history[-1]
     assert last["iteration"] == (config.get("stop_after") or config["iterations"]), (
         f"{run} is not at its configured stopping point"
+    )
+    assert last["iteration"] >= minimum_iteration, (
+        f"{run} has not completed its planned initial budget"
     )
     assert json.loads((source / "parity.json").read_text())["passed"]
     initial = PARENT if run == "v3-control" else dict.fromkeys(PARENT, 0)

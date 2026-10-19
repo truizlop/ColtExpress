@@ -33,7 +33,7 @@ pnpm ai:build
 The [reserved protocol](../experiments/v3/plan.json) is written before evaluation. It checks exact game-seed overlap against planned historical and current training, search-data games and the previous campaign's reserved evaluation families. The evaluator rejects changed baseline weights or game/AI/arena source.
 
 1. A 600-game fast-policy screen (240 standard, 240 expert, 120 team) diagnoses checkpoints against a fixed mixed population. It cannot establish that Legend improved.
-2. Development compares actual browser Legend policies against the frozen current Legend in every other seat: 120 standard, 120 expert and 40 team games. Select using the equal-weight standard/expert score, with team results reported separately.
+2. Development compares actual browser Legend policies against the frozen current Legend in every other seat: 120 standard, 120 expert and 40 team games. Select the highest equal-weight standard/expert score among candidates that meet every mode guardrail, with team results reported separately. Exact ties retain the release. Freeze the analysis and evaluation tool hashes together with the model before holdout testing.
 3. Freeze one selected candidate before 840 fresh games (480 standard, 240 expert, 120 team), plus the same games for the released champion. Promotion requires a positive lower endpoint of the paired 95% bootstrap interval for the equal-weight standard/expert gain. No mode may regress by more than five percentage points, including teams. Otherwise preserve the current release.
 
 ```sh
@@ -48,13 +48,13 @@ Each run saves exact settings, model/source hashes and complete per-game outcome
 
 These are intermediate, selected-on comparisons; no candidate has passed the independent release gate.
 
-| Checkpoint | Additional training games | Fast standard/expert average | Paired gain vs release, 95% interval |
-| --- | ---: | ---: | ---: |
-| Released champion | — | 25.94% | — |
-| Control, iteration 320 | 6,144 | 25.94% | 0.00 pp (−4.17 to +4.06) |
-| Control, iteration 384 | 12,288 | 26.04% | +0.10 pp (−4.48 to +4.69) |
-| Control, iteration 448 | 18,432 | 28.02% | +2.08 pp (−2.08 to +6.25) |
-| Champion league, iteration 64 | 6,144 | 27.71% | +1.77 pp (−2.29 to +5.73) |
+| Checkpoint                    | Additional training games | Fast standard/expert average | Paired gain vs release, 95% interval |
+| ----------------------------- | ------------------------: | ---------------------------: | -----------------------------------: |
+| Released champion             |                         — |                       25.94% |                                    — |
+| Control, iteration 320        |                     6,144 |                       25.94% |             0.00 pp (−4.17 to +4.06) |
+| Control, iteration 384        |                    12,288 |                       26.04% |            +0.10 pp (−4.48 to +4.69) |
+| Control, iteration 448        |                    18,432 |                       28.02% |            +2.08 pp (−2.08 to +6.25) |
+| Champion league, iteration 64 |                     6,144 |                       27.71% |            +1.77 pp (−2.29 to +5.73) |
 
 The first control checkpoint's full Legend standard suite scored 18.33% versus the reference's 21.67%, despite matching it in the fast-policy screen. Expert and team results for that checkpoint were still pending when this observation was recorded. This is why the fast screen is only diagnostic. The early champion-league checkpoint and the later control checkpoint were added to full Legend comparisons rather than assuming the newest weights would be strongest. The [screen analysis](../experiments/v3/screen-analysis.json) contains complete mode and player-count breakdowns.
 
@@ -71,3 +71,5 @@ The new branch starts from the same released weights. Conditional planning-oppon
 `--simulators 4` distributes games across separate Node processes, while one PyTorch policy samples all learner actions and performs the on-policy update. Results merge in worker order, preserving deterministic learning rather than depending on task completion timing. Every batch retains its prescribed set of game seeds. Multiple workers use separate opponent RNG streams, so worker count is part of the checkpoint configuration and cannot change during an exact restore. The single-worker default preserves legacy trajectories exactly.
 
 Verification compared 20 legacy games, 20 deterministic multi-process games with uneven partitions, unique episode IDs and complete seed coverage. A separate two-simulator training check produced exactly identical final weights and counters when interrupted and restored. [Verification evidence](../experiments/v3/simulator-pool-verification.json). This new experiment does not change the independent holdout seeds, browser search budgets or promotion criteria.
+
+The four-iteration stronger-opponent smoke stage completed 384 games and passed Python/JavaScript export parity (maximum absolute error 0.00000505). It was restored with the same optimizer, RNG state and simulator count to continue through iteration 128; these 384 games are part of the 12,288-game budget, not additional to it. Fast screens are reserved at iterations 32, 64, 96 and 128; full Legend development comparisons at 64 and 128 wait for the earlier tournaments and this training run to finish. `training/queue_hard_v3.py` executes this finite queue.

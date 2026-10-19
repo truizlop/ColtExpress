@@ -170,6 +170,10 @@ def main():
         else:
             assert args.model == BASELINE
         assert selected["source_sha256"] == source_hash()
+        for name, expected in selected["tool_hashes"].items():
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, (
+                f"Frozen evaluation tool changed: {name}"
+            )
     profile = "bandit" if args.phase == "screen" else "legend"
     opponents = [{"name": "release-legend", "model": BASELINE, "difficulty": "legend"}]
     if args.phase == "screen":

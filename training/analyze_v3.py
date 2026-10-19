@@ -122,6 +122,18 @@ def compare(phase, name):
     }
 
 
+def selection_order(comparisons):
+    """Select the strongest eligible checkpoint, preferring the release on ties."""
+    return sorted(
+        (r for r in comparisons if r["mode_guardrails_passed"]),
+        key=lambda r: (
+            r["primary_standard_expert"]["candidate"],
+            r["candidate"] == "release",
+        ),
+        reverse=True,
+    )
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
@@ -171,7 +183,9 @@ def main():
         assert args.phase == "development" and args.candidate is None, (
             "Selection must consider all completed development candidates"
         )
-        best = comparisons[0]
+        eligible = selection_order(comparisons)
+        assert eligible, "No candidate meets the development mode guardrails"
+        best = eligible[0]
         assert best["candidate"] == args.freeze and args.freeze != "release"
         assert best["mode_guardrails_passed"], "Development guardrail failed"
         path = EXP / "selection.json"
@@ -188,6 +202,14 @@ def main():
             "original_model": str(model.relative_to(ROOT)),
             "baseline": BASELINE,
             "source_sha256": source_hash(),
+            "tool_hashes": {
+                name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                for name in [
+                    "training/analyze_v3.py",
+                    "training/campaign_v3.py",
+                    "training/arena_parallel.py",
+                ]
+            },
             "development": best,
             "considered": [r["candidate"] for r in comparisons],
         }
