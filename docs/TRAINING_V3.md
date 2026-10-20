@@ -152,3 +152,5 @@ All three branches have reached their recorded final stops and passed their fina
 | Harder planning-opponent league | 12,288 | 881,324 | 128 |
 
 Configurations, complete fresh metrics, source provenance and parity checks are archived for every branch. The champion league also preserves its iteration-256 stage configuration and parity result, and the harder league preserves its initial smoke-stage evidence. All frozen trainer and simulator hashes were checked against their source files. The final champion-league parity error was 0.00000376. Training is complete; candidate selection and independent evaluation remain pending.
+
+The final champion-league checkpoint at iteration 512 completed its fast screen: 25.42% standard, 35.00% expert and 53.33% team. Its primary average is 30.21% versus 25.94% for the release, a paired gain of 4.27 percentage points with a 95% interval from −0.31 to +8.75 points. This is below iteration 448's screen, and the interval includes zero. Its prospectively reserved full Legend comparison is running; the most recently trained checkpoint is not automatically selected.
