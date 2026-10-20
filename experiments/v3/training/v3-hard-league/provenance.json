@@ -1,0 +1,7 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "torch": "2.14.1",
+  "numpy": "2.5.3",
+  "trainer_sha256": "b5fc4a08103e37a1535e1979cbbf81d73260ea2c156d0471930f0fe56972df11",
+  "bridge_sha256": "c155e0116b8b6e7edf6d5e7d3e05259e6144fa0ab8e65283ee355acf47254a11"
+}
