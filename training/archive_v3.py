@@ -18,6 +18,10 @@ extension = OUT / "planning-opponent-extension.json"
 if extension.exists():
     extra = json.loads(extension.read_text())
     runs[Path(extra["run"]).name] = extra["initial_stop"]
+continuation = OUT / "champion-continuation.json"
+if continuation.exists():
+    extra = json.loads(continuation.read_text())
+    runs[Path(extra["run"]).name] = extra["final_stop"]
 for run, minimum_iteration in runs.items():
     source = ROOT / "training/runs" / run
     config = json.loads((source / "config.json").read_text())
@@ -38,6 +42,9 @@ for run, minimum_iteration in runs.items():
         shutil.copyfile(source / name, destination / name)
     if (source / "smoke-config.json").exists():
         for name in ["smoke-config.json", "smoke-parity.json"]:
+            shutil.copyfile(source / name, destination / name)
+    if (source / "iteration-256-config.json").exists():
+        for name in ["iteration-256-config.json", "iteration-256-parity.json"]:
             shutil.copyfile(source / name, destination / name)
     (destination / "metrics.json").write_text(json.dumps(fresh, indent=2) + "\n")
     checkpoint = source / f"ppo-{last['iteration']:05}.json"
