@@ -1,0 +1,21 @@
+{
+  "purpose": "Use evaluation capacity that became idle after checkpoint 384 completed, while the fixed final training segment continues. Check one intermediate saved checkpoint before candidate freeze; do not extend training or inspect holdout outcomes.",
+  "candidate": "champion-448",
+  "model": "training/runs/v3-champion-league/ppo-00448.json",
+  "model_sha256": "206bc3a2822355e24ab2ed9546bf5101a96543334361dc356b4329d05e91f114",
+  "screen_phase": "screen",
+  "screen_games": 600,
+  "full_legend_condition": {
+    "primary_must_exceed": 0.30833333333333335,
+    "benchmark_candidate": "champion-384",
+    "all_screen_mode_guardrails_must_pass": true,
+    "primary_definition": "Equal-weight standard/expert winning credit",
+    "mode_guardrail": "No mode point estimate more than five percentage points below the screen reference"
+  },
+  "if_condition_passes": "Run the existing 280-game full Legend development comparison and include it among completed candidates at freeze.",
+  "if_condition_fails": "Archive the screen; add no full Legend comparison for this checkpoint.",
+  "limitations": "This is adaptive development selection, not independent strength evidence. The one frozen candidate must still pass the original fresh holdout and mode guardrails.",
+  "training_stop": 512,
+  "other_additional_checkpoints": [],
+  "holdout_unchanged": true
+}
