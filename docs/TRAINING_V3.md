@@ -102,3 +102,7 @@ Two completed training batches were replayed from their preceding checkpoints wi
 | Champion-league iteration 129  |      13.5% |          10.5% |        38.5% |            57.6% |
 
 In the second replay, 2,276 of 4,477 expert decisions were card-retention choices. Equal game proportions therefore do not imply equal proportions of optimization examples. These two batches do not establish the cause of a strength difference, and they do not support simple team oversampling as an explanation. No training settings were changed in response. The diagnostic records are in [diagnostics](../experiments/v3/diagnostics/); `training/diagnose_training_batch.py` replays setup-reporting curriculum checkpoints using their saved trainer, simulator, opponent pool and Torch RNG state. The final archive also retains the stronger run's initial smoke configuration and export check so its two-stage history remains explicit.
+
+The final control checkpoint (iteration 512) completed its full Legend comparison at 20.83% standard, 20.42% expert and 48.75% team. Its primary average is 20.63% versus 24.58% for the release, a paired difference of −3.96 percentage points with a 95% interval from −10.63 to +2.71 points. The 7.08-point expert regression fails the mode guardrail and excludes this checkpoint from promotion.
+
+The final champion-league checkpoint (iteration 256) completed the standard Legend suite at 24.17%, compared with 21.67% for the release. Expert and team results remain pending at this observation; this partial result does not establish an overall improvement.
