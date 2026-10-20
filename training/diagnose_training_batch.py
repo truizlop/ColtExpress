@@ -35,6 +35,28 @@ def main():
     assert hasattr(config, "expert_fraction"), (
         "This diagnostic requires setup-reporting curriculum checkpoints"
     )
+    expected = next(
+        (
+            json.loads(line)
+            for line in (run / "train.log").read_text().splitlines()
+            if line.startswith('{"iteration"')
+            and json.loads(line)["iteration"] == saved["iteration"] + 1
+        ),
+        None,
+    )
+    assert expected is not None, "No recorded following batch to replay"
+    expected_seeds = {
+        (config.seed + saved["iteration"] * 1000003 + j * 7919) & 0xFFFFFFFF
+        for j in range(config.batch)
+    }
+    plan = json.loads(Path("experiments/v3/plan.json").read_text())
+    reserved = {
+        (suite["seed"] + i * 31337) & 0xFFFFFFFF
+        for phase in plan["suites"].values()
+        for suite in phase.values()
+        for i in range(suite["games"])
+    }
+    assert not expected_seeds.intersection(reserved)
     torch.set_num_threads(config.threads)
     net = trainer.PolicyV2(config.width)
     net.load_state_dict(saved["state_dict"])
@@ -63,12 +85,6 @@ def main():
     assert all(
         torch.equal(v, saved["state_dict"][k]) for k, v in net.state_dict().items()
     )
-    expected = next(
-        json.loads(line)
-        for line in (run / "train.log").read_text().splitlines()
-        if line.startswith('{"iteration"')
-        and json.loads(line)["iteration"] == saved["iteration"] + 1
-    )
     assert len(data) == expected["decisions"] - saved["steps"]
     assert len(games) == expected["cumulative_games"] - saved["games"]
     by_episode = {g["episode"]: g for g in games}
@@ -85,19 +101,7 @@ def main():
         ]
     )
     assert abs(learner_share - expected["learner_winning_share"]) < 1e-12
-    game_seeds = {g["seed"] for g in games}
-    assert game_seeds == {
-        (config.seed + saved["iteration"] * 1000003 + j * 7919) & 0xFFFFFFFF
-        for j in range(config.batch)
-    }
-    plan = json.loads(Path("experiments/v3/plan.json").read_text())
-    reserved = {
-        (s["seed"] + i * 31337) & 0xFFFFFFFF
-        for phase in plan["suites"].values()
-        for s in phase.values()
-        for i in range(s["games"])
-    }
-    assert not game_seeds.intersection(reserved)
+    assert {g["seed"] for g in games} == expected_seeds
     decisions, trajectories, phases = Counter(), {}, Counter()
     for x in data:
         row = x["row"]
