@@ -182,5 +182,10 @@
         "6-expert": 1276
       }
     }
-  ]
+  ],
+  "selected_checkpoint_additional_lineage": {
+    "games": 43008,
+    "learner_decisions": 3641556,
+    "note": "Selected for final evaluation; this does not itself mean it passed promotion."
+  }
 }
