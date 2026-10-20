@@ -1,0 +1,54 @@
+{
+  "decision": "retain_release",
+  "candidate": "champion-448",
+  "candidate_sha256": "206bc3a2822355e24ab2ed9546bf5101a96543334361dc356b4329d05e91f114",
+  "retained_model": "public/models/champion.json",
+  "retained_model_sha256": "06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00",
+  "freeze_commit": "93f6557e45793310411d8308c64ed07d2a727112",
+  "evaluation_games": 1680,
+  "games_per_model": 840,
+  "completed_process_exit_codes": {
+    "candidate": 0,
+    "reference": 0
+  },
+  "promotion_eligible": false,
+  "mode_guardrails_passed": true,
+  "primary_standard_expert": {
+    "candidate": 0.25468749999999996,
+    "reference": 0.2609375,
+    "paired_difference": {
+      "mean": -0.00625,
+      "ci95": [
+        -0.049999999999999996,
+        0.03802083333333333
+      ]
+    }
+  },
+  "reason": "The paired 95% interval for the independent primary gain includes zero; its lower endpoint is not positive. All mode point guardrails pass, but both conditions are required. Retain the existing release without changing thresholds, choosing another checkpoint or retesting.",
+  "training": {
+    "additional_games": 86016,
+    "additional_learner_decisions": 6684921
+  },
+  "selected_additional_lineage": {
+    "games": 43008,
+    "learner_decisions": 3641556
+  },
+  "evidence_sha256": {
+    "experiments/v3/plan.json": "4b00893e0f32ff20b6f85442d8e4f1fdf2a0d58bae3fd78017fe85b4757b7d15",
+    "experiments/v3/selection.json": "0a9015086c2efd85972a14eab3813131ca1c08886600501b6d0bdda43a0cf63a",
+    "experiments/v3/holdout-analysis.json": "723f2114d6a05daaf379b8e03bbb7a5b2000f4f36ba14d3d19feacbcbb57bea5",
+    "experiments/v3/holdout/champion-448-expert-config.json": "c565d2340ee9588eea8918834ec2f36e39dd5a95b99eb602d5bbcdb9618947aa",
+    "experiments/v3/holdout/champion-448-expert.json": "c2af2bf1008370349c3e081fe4cd4abbf48f0d2a8ecfba9192e81fcc1e513119",
+    "experiments/v3/holdout/champion-448-standard-config.json": "cfb90e13046829cea7804d492099bd50a1fc6414822d1c5ed10e84f4f66ae5fe",
+    "experiments/v3/holdout/champion-448-standard.json": "d01fb8bd2b2d062c91a05bff8d3dbd9fffca61f5448d54232ade7949bb999884",
+    "experiments/v3/holdout/champion-448-team-config.json": "1913b6c4553ac406446e0eadedbfb3109cd84d6799e39e19b84e490480dfcc60",
+    "experiments/v3/holdout/champion-448-team.json": "0e4beeb2c48b22ed90c4610f27cfc1edf207105f1261b14bfd9d83c09857af16",
+    "experiments/v3/holdout/release-expert-config.json": "ea9a292cb730b735244bee7fb8c48ba58a5d8e5c77895e448d79a2d525e22a40",
+    "experiments/v3/holdout/release-expert.json": "6993f79842ae33ae58edd5359856dc5bfac8391b70a841e47a2282dde4bc8bb4",
+    "experiments/v3/holdout/release-standard-config.json": "97fa7dbe0f097b35bfbcad316cfa87ced15dbb477d174c679382196922ffb818",
+    "experiments/v3/holdout/release-standard.json": "d7ed0ea2faa48c59aa643ab9865c054dc0ef46c8371613f2fc259eb8e6aa32e3",
+    "experiments/v3/holdout/release-team-config.json": "6000f3f72ce5eb1d3fa7bdf0f7aa3ff9d91d68fd61a1c83c709c5683165dbe9b",
+    "experiments/v3/holdout/release-team.json": "7a4cf80c4fe3e81ba550c0c285150987b9bcd1b607cef7fb24036752da7eadea"
+  },
+  "scope": "Fixed browser-Legend engine opponents; no human-strength claim. The candidate remains experimental and is not shipped at any difficulty or in any mode."
+}
