@@ -6,6 +6,8 @@ A local browser opponent for this implementation of the 2016 Colt Express base g
 
 This release follows a report that the previous opponent was easy to beat. It changes the representation, training population, planning algorithm and evaluation process, alongside substantially more training. The previous [Express64 model card](https://github.com/truizlop/ColtExpress/blob/dd0e224/MODEL_CARD.md) remains historical evidence; its 50.1% result against a tactical baseline is not a result for this release.
 
+The subsequent [October continuation](docs/TRAINING_V3.md) added 86,016 training games across three experiments but did not produce an independently verified improvement. Its selected candidate scored 25.47% against the current release's 26.09% on the equal-weight standard/expert holdout metric (paired difference −0.63 percentage points, 95% interval −5.00 to +3.80). The fixed promotion gate failed, so this model card and the shipped weights continue to describe the Express128 planning-league release below. [Retention decision](experiments/v3/release-decision.json).
+
 ## Model and training
 
 The network scores legal actions from **1,280 observation features and 192 action features**, with a 128→128 state branch, 64-unit action branch, 128→64 joint branch, policy and action-value heads, and a separate 64-unit value branch. Tanh activations and JSON weights permit direct JavaScript inference in a browser worker. Features include the public action queue, destinations, targets, character powers, team relationships and tactical forecasts. This is not a tabula-rasa learner. The real hidden hands, purse values and future random seed never enter its observation.

@@ -54,6 +54,10 @@ Bandit no longer has injected random mistakes. Outlaw now plans across four samp
 
 These are **engine-opponent results, not human trials**. Beating every human has not been established. The [model card](MODEL_CARD.md) records the architecture, per-player-count results, uncertainty, runtime measurements and limitations. The [reproduction guide](docs/TRAINING_V2.md) explains how to rerun the tournament from committed weights.
 
+## Subsequent training continuation
+
+The October continuation added **86,016 training games and 6,684,921 learner decisions** across three experiments. After development selection, one frozen candidate and the current release played 840 matching fresh setups each. The candidate's combined standard/expert winning credit was 25.47% versus 26.09% for the release; the paired gain's 95% interval was −5.00 to +3.80 percentage points. **No reliable improvement was demonstrated, so the shipped model remains unchanged.** See the [continuation report](docs/TRAINING_V3.md) and [release decision](experiments/v3/release-decision.json).
+
 ## Project structure
 
 - `src/game`: deterministic rules, visibility boundary and legal actions.
@@ -63,4 +67,4 @@ These are **engine-opponent results, not human trials**. Beating every human has
 - `experiments`: frozen protocol, training curves, per-game results and analysis.
 - `docs`: rule sources, design concepts, [visual comparison](docs/design/FIDELITY.md) and [QA record](docs/QA.md).
 
-GitHub Actions verifies formatting, tests and the production build, then deploys `main` to GitHub Pages. Relative assets support the `/ColtExpress/` path. Local release verification includes 64 tests, 300 complete engine simulations, 200 PyTorch/JavaScript parity probes, desktop/mobile browser games and exact match replay.
+GitHub Actions verifies formatting, tests and the production build, then deploys `main` to GitHub Pages. Relative assets support the `/ColtExpress/` path. Local release verification includes 67 tests, 300 complete engine simulations, 200 PyTorch/JavaScript parity probes, desktop/mobile browser games and exact match replay.

@@ -1,6 +1,6 @@
 # Champion continuation campaign
 
-Training is complete: **86,016 additional games and 6,684,921 learner decisions** across three experiments. Champion-league iteration 448 was selected after all development comparisons and frozen before independent evaluation. Its holdout is running; **the published model remains unchanged** until the fixed release gate passes.
+Training is complete: **86,016 additional games and 6,684,921 learner decisions** across three experiments. Champion-league iteration 448 was selected after all development comparisons and frozen before independent evaluation. The independent holdout did not demonstrate improvement: primary winning credit was 25.47% versus 26.09% for the release, a paired difference of −0.63 percentage points (95% interval −5.00 to +3.80). **The existing model is retained.**
 
 This campaign began on 2026-10-19. The parent is the released Express128 planning-league model, preserved at [express128-release.json](../experiments/v3/models/express128-release.json), SHA-256 `06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00`. Its PyTorch layers were checked against the browser JSON before training. These experiments measure performance against engine opponents; they do not establish human or superhuman strength.
 
@@ -78,7 +78,7 @@ MPLCONFIGDIR=/tmp/colt-express-v3-mpl .venv/bin/python training/plot_development
 
 Commit `93f6557e45793310411d8308c64ed07d2a727112` froze **champion iteration 448 before any holdout execution**. Exact browser weights are preserved at [selected.json](../experiments/v3/models/selected.json), SHA-256 `206bc3a2822355e24ab2ed9546bf5101a96543334361dc356b4329d05e91f114`.
 
-The [selection record](../experiments/v3/selection.json) includes all 13 considered configurations, the original checkpoint path, baseline, engine/AI/arena source hash and hashes of the campaign, parallel evaluator and analysis tools. Four workers per model run the candidate and reference independently, totaling 1,680 games; parallelism preserves the global game seeds and seat assignments. The runs are still in progress. Their results will be analyzed only after both complete.
+The [selection record](../experiments/v3/selection.json) includes all 13 considered configurations, the original checkpoint path, baseline, engine/AI/arena source hash and hashes of the campaign, parallel evaluator and analysis tools. Four workers per model run the candidate and reference independently, totaling 1,680 games; parallelism preserves the global game seeds and seat assignments. Both runs completed successfully before analysis: 480 standard, 240 expert and 120 team games per model. All frozen input hashes, report counts and paired setup identities passed verification.
 
 To reproduce the fixed evaluation, use a separate checkout so generated reports and timing metadata do not overwrite the archived evidence. Install the project's JavaScript and Python dependencies as described in [training documentation](TRAINING.md), then run:
 
@@ -91,7 +91,21 @@ pnpm ai:build
 .venv/bin/python training/analyze_v3.py --phase holdout
 ```
 
-The two evaluation commands may run concurrently or sequentially. Training checkpoints and optimizer state remain local under ignored `training/runs/`; the committed browser weights support independent gameplay evaluation without those checkpoints. Final promotion or retention will be recorded here when both tournaments finish.
+The two evaluation commands may run concurrently or sequentially. Training checkpoints and optimizer state remain local under ignored `training/runs/`; the committed browser weights support independent gameplay evaluation without those checkpoints. The completed [release decision](../experiments/v3/release-decision.json) records retention and hashes every holdout report, configuration and analysis input.
+
+## Independent result and release decision
+
+| Suite            | Games per model | Candidate winning credit | Release winning credit | Paired gain [95% CI], pp |
+| ---------------- | --------------: | -----------------------: | ---------------------: | -----------------------: |
+| Standard         |             480 |                   25.52% |                 23.65% |     +1.88 [-3.02, +6.88] |
+| Expert           |             240 |                   25.42% |                 28.54% |    -3.12 [-10.42, +4.17] |
+| Two-player teams |             120 |                   54.17% |                 57.50% |    -3.33 [-15.00, +8.33] |
+
+The equal-weight standard/expert primary score is **25.47% for the candidate versus 26.09% for the release**, a paired difference of **−0.63 percentage points**, with a **95% interval of −5.00 to +3.80 points**. All three mode point estimates meet the five-point regression guard, but the independent primary interval does not have a positive lower endpoint. The fixed promotion rule therefore fails, and `public/models/champion.json` retains its original SHA-256 shown above. The experimental checkpoint is not used for any difficulty or game mode.
+
+The development expert gain did not reproduce on fresh games. Standard-mode point estimates improved, while expert and team point estimates declined; none of the mode intervals excludes zero. These results support no claim of a stronger replacement, nor do they prove a meaningful regression. No alternate checkpoint was selected and no new holdout seeds or thresholds were introduced after seeing this result. [Full holdout analysis, including player-count breakdowns](../experiments/v3/holdout-analysis.json) and [all per-game records](../experiments/v3/holdout/) preserve the evidence.
+
+This continuation improved the experiment infrastructure: configurable expert/anchor coverage, deterministic parallel training simulators, exact restore checks and a frozen paired release gate. More PPO training under these tested settings did not establish better browser Legend play. Further research would need a new hypothesis and fresh independent evaluation; the current campaign is complete.
 
 ## Verification and diagnostics
 

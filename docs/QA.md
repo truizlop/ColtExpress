@@ -1,5 +1,21 @@
 # Local release verification
 
+## Continuation campaign, 20 October 2026
+
+The fixed independent comparison completed **1,680 games**: 480 standard, 240 expert and 120 team games for each of the frozen candidate and released reference. Both evaluator processes exited successfully. Analysis verified every report's full game count, model/source hashes and matching seeds, player counts, seats and opponents. The primary paired interval included zero, so the candidate was not promoted; the [release decision](../experiments/v3/release-decision.json) preserves the result and evidence hashes.
+
+| Check                        | Outcome                                                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Game and AI tests            | 67 tests passed in eight files, including complete games with the shipped model                                         |
+| Python unit checks           | 10 tests passed: seven release-gate checks and three learning-target checks                                             |
+| Style                        | JavaScript/TypeScript Prettier passed; Python Ruff lint and formatting passed for 31 files                              |
+| Production build             | TypeScript and Vite passed; existing lazy Three.js scene chunk-size warning remains                                     |
+| Selected experimental export | 200 synthetic/legal-observation probes passed; maximum error 0.00001020 below 0.0001                                    |
+| Frozen inputs                | Selected weights, released weights, engine/AI/arena and all three evaluation-tool hashes matched the pre-holdout freeze |
+| Published model              | Retained SHA-256 `06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00`                                     |
+
+This campaign changed training tools and experiment documentation. Browser runtime code, artwork, UI and model weights remain unchanged. No new browser session was used for this continuation; the earlier desktop/mobile integration evidence is documented separately below. The user's existing local saved game was not accessed. These checks establish software validity and a reproducible release decision, not human playing strength.
+
 ## Express128 improvement release, 5 October 2026
 
 The production build with model SHA `06cda0d0fd8fa86a3b856e1ee8166368f2031b8738fd050a1005662aa5d3fb00` was tested at `http://127.0.0.1:4327/` using the Codex in-app browser. The flow was new game → human choices → worker-backed AI responses → round progression → results and local match download. Browser automation used visible controls; it did not alter hidden application state.

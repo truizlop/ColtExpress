@@ -37,6 +37,10 @@ node --import tsx training/benchmark_difficulty.ts
 
 The frozen release tournament is reproduced with `training/benchmark_v2.py`; it verifies model and source hashes before running. Checkpoint development curves are generated with `training/plot_v2.py`. `training/archive_v2.py` preserves completed evidence and counts continuation games only once. Arena configurations can be replayed with `training/arena.ts`, or partitioned by player count using `training/arena_sharded.py`; the latter preserves every original seed and seat.
 
+[TRAINING_V3.md](TRAINING_V3.md) documents the completed continuation: 86,016 additional games, expert/anchor curriculum controls, deterministic parallel simulators, exact restoration, all checkpoint comparisons and the frozen paired release gate. Its 1,680-game independent comparison did not demonstrate an improvement, so the published model remains the v2 release. Committed browser exports reproduce the v3 evaluation in a separate checkout; local PyTorch checkpoints are needed only to continue training.
+
+Run the training-target and release-gate unit checks with `.venv/bin/python -m unittest discover -s training -p 'test_*.py'`.
+
 ## Architecture rationale
 
 Colt Express has hidden hands and purse values, random draws, a programmed action queue and several competing players. Direct full-state AlphaZero search would reveal information that a player cannot see. This implementation borrows policy/value learning while enforcing an observation boundary and sampling possible hidden worlds. Population PPO is practical for local experiments and static browser deployment; it is not claimed to be the optimal architecture.
