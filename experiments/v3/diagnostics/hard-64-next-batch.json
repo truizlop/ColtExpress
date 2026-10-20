@@ -1,0 +1,83 @@
+{
+  "scope": "One replayed training batch; diagnostic only. No optimization or new training games. Not an estimate of playing strength.",
+  "checkpoint": "training/runs/v3-hard-league/ppo-00064.pt",
+  "checkpoint_sha256": "2399d60337600bca870c211c18dd0a398ba76f66692469dfcc1115bcbcc7f227",
+  "source": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "torch": "2.14.1",
+    "numpy": "2.5.3",
+    "trainer_sha256": "b5fc4a08103e37a1535e1979cbbf81d73260ea2c156d0471930f0fe56972df11",
+    "bridge_sha256": "c155e0116b8b6e7edf6d5e7d3e05259e6144fa0ab8e65283ee355acf47254a11"
+  },
+  "replayed_iteration": 65,
+  "recorded_counters_and_outcome_match": true,
+  "parameters_unchanged": true,
+  "reserved_seed_collisions": [],
+  "games": 96,
+  "decisions": 7532,
+  "setups": {
+    "2-standard": {
+      "games": 15,
+      "game_share": 0.15625,
+      "learner_trajectories": 19,
+      "decisions": 742,
+      "decision_share": 0.09851301115241635
+    },
+    "3-expert": {
+      "games": 14,
+      "game_share": 0.14583333333333334,
+      "learner_trajectories": 22,
+      "decisions": 1241,
+      "decision_share": 0.1647636749867233
+    },
+    "3-standard": {
+      "games": 4,
+      "game_share": 0.041666666666666664,
+      "learner_trajectories": 5,
+      "decisions": 148,
+      "decision_share": 0.01964949548592671
+    },
+    "4-expert": {
+      "games": 12,
+      "game_share": 0.125,
+      "learner_trajectories": 25,
+      "decisions": 1392,
+      "decision_share": 0.18481147105682422
+    },
+    "4-standard": {
+      "games": 10,
+      "game_share": 0.10416666666666667,
+      "learner_trajectories": 21,
+      "decisions": 613,
+      "decision_share": 0.08138608603292619
+    },
+    "5-expert": {
+      "games": 11,
+      "game_share": 0.11458333333333333,
+      "learner_trajectories": 23,
+      "decisions": 1179,
+      "decision_share": 0.15653212958045673
+    },
+    "5-standard": {
+      "games": 14,
+      "game_share": 0.14583333333333334,
+      "learner_trajectories": 29,
+      "decisions": 714,
+      "decision_share": 0.09479553903345725
+    },
+    "6-expert": {
+      "games": 8,
+      "game_share": 0.08333333333333333,
+      "learner_trajectories": 16,
+      "decisions": 831,
+      "decision_share": 0.11032926181625066
+    },
+    "6-standard": {
+      "games": 8,
+      "game_share": 0.08333333333333333,
+      "learner_trajectories": 26,
+      "decisions": 672,
+      "decision_share": 0.08921933085501858
+    }
+  }
+}

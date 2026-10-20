@@ -91,3 +91,14 @@ Control iteration 384 completed its full Legend comparison with 21.67% standard,
 Champion-league iteration 128 completed its full Legend comparison at 19.17% standard, 25.00% expert and 52.50% team. Its primary average is 22.08% versus 24.58% for the release, a paired difference of −2.50 percentage points with a 95% interval from −9.17 to +4.17 points. It does not replace the development leader.
 
 The stronger-opponent iteration-64 checkpoint completed 6,144 training games and 439,951 learner decisions, including 2,771 games with planning opponents. Its fast screen scored 23.54% standard, 24.38% expert and 57.08% team. The primary average of 23.96% is 1.98 percentage points below the release, with a paired 95% interval from −6.15 to +2.19 points. This screen shows no overall gain; the prospective full Legend comparisons at 64 and 128 and the initial iteration-128 training stop remain unchanged.
+
+## Sampling diagnostic
+
+Two completed training batches were replayed from their preceding checkpoints without performing optimizer updates. Both matched the recorded decision counts, game counts, setup coverage and learner winning share, and all parameters remained unchanged. The 192 replayed games reuse existing training seeds and are excluded from additional-training totals. The diagnostic also checks that those seeds do not intersect the current reserved evaluation suites.
+
+| Replayed batch                 | Team games | Team decisions | Expert games | Expert decisions |
+| ------------------------------ | ---------: | -------------: | -----------: | ---------------: |
+| Stronger-opponent iteration 65 |      15.6% |           9.9% |        46.9% |            61.6% |
+| Champion-league iteration 129  |      13.5% |          10.5% |        38.5% |            57.6% |
+
+In the second replay, 2,276 of 4,477 expert decisions were card-retention choices. Equal game proportions therefore do not imply equal proportions of optimization examples. These two batches do not establish the cause of a strength difference, and they do not support simple team oversampling as an explanation. No training settings were changed in response. The diagnostic records are in [diagnostics](../experiments/v3/diagnostics/); `training/diagnose_training_batch.py` replays setup-reporting curriculum checkpoints using their saved trainer, simulator, opponent pool and Torch RNG state. The final archive also retains the stronger run's initial smoke configuration and export check so its two-stage history remains explicit.

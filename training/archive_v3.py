@@ -36,6 +36,9 @@ for run, minimum_iteration in runs.items():
     destination.mkdir(parents=True, exist_ok=True)
     for name in ["config.json", "provenance.json", "parity.json"]:
         shutil.copyfile(source / name, destination / name)
+    if (source / "smoke-config.json").exists():
+        for name in ["smoke-config.json", "smoke-parity.json"]:
+            shutil.copyfile(source / name, destination / name)
     (destination / "metrics.json").write_text(json.dumps(fresh, indent=2) + "\n")
     checkpoint = source / f"ppo-{last['iteration']:05}.json"
     record = {
