@@ -1,0 +1,24 @@
+{
+  "checkpoint": "training/runs/v3-champion-league/ppo-00384.pt",
+  "model": "training/runs/v3-champion-league/ppo-00384.json",
+  "probes": 200,
+  "random_probes": 100,
+  "legal_game_probes": 100,
+  "phases": [
+    "choose",
+    "cover",
+    "execute",
+    "retain",
+    "scheme"
+  ],
+  "player_counts": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "maximum_absolute_error": 8.973172902493332e-06,
+  "tolerance": 0.0001,
+  "passed": true
+}
