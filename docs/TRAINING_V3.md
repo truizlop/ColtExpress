@@ -106,3 +106,7 @@ In the second replay, 2,276 of 4,477 expert decisions were card-retention choice
 The final control checkpoint (iteration 512) completed its full Legend comparison at 20.83% standard, 20.42% expert and 48.75% team. Its primary average is 20.63% versus 24.58% for the release, a paired difference of −3.96 percentage points with a 95% interval from −10.63 to +2.71 points. The 7.08-point expert regression fails the mode guardrail and excludes this checkpoint from promotion.
 
 The final champion-league checkpoint (iteration 256) completed the standard Legend suite at 24.17%, compared with 21.67% for the release. Expert and team results remain pending at this observation; this partial result does not establish an overall improvement.
+
+Control iteration 448 completed all Legend development modes: 25.83% standard, 23.33% expert and 65.00% team. Its primary average is exactly the release's 24.58%, so the predefined tie preference retains the release despite the better team point estimate. This is selected-on development evidence, not an independent strength claim.
+
+The stronger-opponent iteration-96 checkpoint completed 9,216 training games and 662,657 learner decisions. Its fast screen scored 22.08% standard, 28.54% expert and 54.17% team. The primary average is 25.31% versus 25.94% for the release, a paired difference of −0.63 percentage points with a 95% interval from −5.00 to +3.65 points. It does not justify adding a further full Legend checkpoint beyond the planned iterations 64 and 128.
