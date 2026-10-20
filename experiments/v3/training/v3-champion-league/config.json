@@ -34,9 +34,9 @@
   "teacher": null,
   "teacher_temperature": 0.7,
   "save_every": 64,
-  "resume": "training/runs/v2-planning-league/ppo-00256.pt",
-  "restore": false,
-  "stop_after": 256,
+  "resume": "training/runs/v3-champion-league/ppo-00256.pt",
+  "restore": true,
+  "stop_after": 512,
   "output": "training/runs/v3-champion-league",
   "node": "node"
 }

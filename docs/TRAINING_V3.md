@@ -140,3 +140,15 @@ The iteration-448 intermediate screen passed its recorded condition: 26.67% stan
 Champion iteration 448 completed all 280 full Legend development games: 23.75% standard, 34.17% expert and 50.00% team. Its primary average is 28.96% versus 24.58% for the reference, a paired gain of 4.38 percentage points with a 95% interval from −2.92 to +11.67 points. All mode guardrails pass, making it the new development leader. The uncertainty interval still includes zero, and the checkpoint was selected adaptively, so an independent improvement is not established. The final iteration-512 comparison must finish before freezing one candidate.
 
 Iteration 448 also passed the 200-probe Python/JavaScript export check across synthetic inputs and legal observations for all two-through-six player counts and choice, cover, execution, retention and planning phases. Maximum absolute prediction error was 0.00001020, below the 0.0001 tolerance. [Export evidence](../experiments/v3/champion-448-export-parity.json).
+
+## Completed training totals
+
+All three branches have reached their recorded final stops and passed their final Python/JavaScript export checks. The [completed training archive](../experiments/v3/training-summary.json) records **86,016 additional games and 6,684,921 learner decisions**. These computation totals exclude the restored control parent, evaluation games, verification runs and the 192 diagnostic replays. The initial harder-opponent smoke games are included once.
+
+| Branch | Additional games | Additional learner decisions | Final iteration |
+| --- | ---: | ---: | ---: |
+| Continued control | 24,576 | 1,648,687 | 512 |
+| Champion league, including continuation | 49,152 | 4,154,910 | 512 |
+| Harder planning-opponent league | 12,288 | 881,324 | 128 |
+
+Configurations, complete fresh metrics, source provenance and parity checks are archived for every branch. The champion league also preserves its iteration-256 stage configuration and parity result, and the harder league preserves its initial smoke-stage evidence. All frozen trainer and simulator hashes were checked against their source files. The final champion-league parity error was 0.00000376. Training is complete; candidate selection and independent evaluation remain pending.
