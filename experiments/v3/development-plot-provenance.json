@@ -1,0 +1,14 @@
+{
+  "scope": "Development evidence only. This plot does not read holdout results.",
+  "inputs": {
+    "experiments/v3/development-analysis.json": "ed12c27911bd52dc5d7d76246ccfa17fd2e893a3a10d7696758c1fae8e102eb7",
+    "experiments/v3/selection.json": "0a9015086c2efd85972a14eab3813131ca1c08886600501b6d0bdda43a0cf63a"
+  },
+  "generator": "training/plot_development_v3.py",
+  "generator_sha256": "e3f49d64e1e0cd571bf5210a9ac6fbc88d5f8fbef8d7e05d65d535f739094d96",
+  "matplotlib": "3.11.2",
+  "outputs": [
+    "experiments/v3/development-comparison.png",
+    "experiments/v3/development-comparison.svg"
+  ]
+}
